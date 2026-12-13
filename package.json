@@ -1,0 +1,9 @@
+{
+ "name": "stargazer",
+ "version": "0.1.0",
+ "private": true,
+ "scripts": {
+  "test": "node test.js",
+  "www": "node -e \"const f=require('fs');f.mkdirSync('www',{recursive:true});f.readdirSync('.').filter(n=>/\\.(html|css|js|png)$|^manifest/.test(n)&&n!=='test.js').forEach(n=>f.copyFileSync(n,'www/'+n))\""
+ }
+}
