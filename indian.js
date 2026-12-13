@@ -13,14 +13,14 @@ const PATTERNS={'Big Dipper':'Saptarshi सप्तर्षी'};
 const dipper=C.find(k=>k.n==='Ursa Major');
 C.push({n:'Big Dipper',l:dipper.l,t:'The seven-star asterism in Ursa Major, called Saptarshi in Indian tradition.'});
 const indian=()=>$('culture').value==='in';
-const traditional=n=>PLANET_IN[n]||PATTERNS[n]||IN[n]||RASHI[n]||'';
-const label=n=>indian()&&(PLANET_IN[n]||PATTERNS[n]||(show.nak&&IN[n])||(show.rashi&&RASHI[n]))||n;
-const displayName=n=>indian()&&traditional(n)||n;
-const aliases=n=>[n,traditional(n),EXTRA_ALIASES[n]||''].join(' ');
+const traditional=n=>PLANET_IN[n]||PATTERNS[n]||IN[n]||'';
+const label=n=>{if(!indian())return n;const v=PLANET_IN[n]||PATTERNS[n]||(show.indNames&&IN[n]&&!REF_LABELS[n]&&(n!=='Vega'||show.abhijit)?IN[n]:'')||(show.nak&&REF_LABELS[n]?IN[n]:'');return v?formatIndian(v,n):n;};
+const displayName=n=>{const o=indObject(n);return o?groupName(o):indian()&&traditional(n)?formatIndian(traditional(n),n):n;};
+const aliases=n=>{const o=indObject(n);return o?groupAliases(o):[n,traditional(n),EXTRA_ALIASES[n]||'',typeof hipAliases!=='undefined'?hipAliases.get(n)||'':''].join(' ')};
 function relabel(){
   for(const o of $('find').options||[]){if(o.value)o.text=displayName(o.value)}
   $('modeIndian').setAttribute?.('aria-pressed',String(indian()));
   $('modeWestern').setAttribute?.('aria-pressed',String(!indian()));
   $('q').placeholder=indian()?'Guru, Dhruva, सप्तर्षी…':'Jupiter, Polaris, Big Dipper…';
 }
-const conName=n=>indian()&&(PATTERNS[n]||(show.rashi&&RASHI[n]))||n;
+const conName=n=>indian()&&PATTERNS[n]?formatIndian(PATTERNS[n],n):n;

@@ -1,5 +1,6 @@
 // Guidance is based on the camera's forward vector, not the map's pixel positions.
 function targetVector(n){
+  if(indObject(n))return indianTarget(n);
   const k=(n==='Big Dipper'||!CON[n])&&C.find(k=>k.n===n);
   const entries=k?[...new Set(k.l.flat())].map(m=>S.find(s=>s.n===m)):[CON[n]||S.find(s=>s.n===n)];
   if(!entries.length||entries.some(s=>!s))return null;
@@ -15,4 +16,4 @@ function guidance(v,b=basis(),tolerance=3){
   const dir=dirs[(Math.round(angle/(Math.PI/4))+8)%8];
   return {sep,angle,dir,behind,below:v[2]<0,aligned:sep<=tolerance};
 }
-function stopFind(){ $('find').value='';sel=null;$('guideStatus').hidden=true;draw(); }
+function stopFind(){ $('find').value='';sel=null;$('guideStatus').hidden=true;if(typeof pointRefresh==='function')pointRefresh();draw(); }

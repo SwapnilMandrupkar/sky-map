@@ -1,0 +1,14 @@
+
+> stargazer@0.6.0 test
+> node test.js
+
+Smoke test passed
+Guidance, orientation and naming tests passed
+Catalogue fixture and 21 independent reference regression cases passed
+Offline ephemeris vs Swiss Ephemeris: 72 cases, max Moon 0.0746 Sun 0.0123 ayanamsa 0.0040 Nakshatra matches 72
+Phase 2 tests passed
+Approximate rise/set vs Swiss Ephemeris: 12 cases, max difference 0.58 minutes
+Phase 3 planning, offline Sun/Moon, forecast parsing, score, filtering and twilight tests passed
+PASS: Phase 2 library, Nakshatra & Rashi Find, language, sector overlay, Moon simulation, Panchang, comparison.
+PASS: Tonight planning, filters, object details, bilingual library Find, mocked weather, comparison, location invalidation, offline failure and responsive layout.
+PASS: standalone Point, actual dispatched simulated orientation events, map movement, stop/restart, bilingual Find, overshoot, alignment, permission denial, responsive layouts, no page errors.

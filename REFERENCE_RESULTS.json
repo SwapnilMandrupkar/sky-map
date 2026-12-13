@@ -1,0 +1,191 @@
+[
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Mercury",
+    "reference_az": 256.796385,
+    "reference_alt": -64.813232,
+    "error_deg": 0.009714
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Venus",
+    "reference_az": 49.795609,
+    "reference_alt": -79.06234,
+    "error_deg": 0.003751
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Mars",
+    "reference_az": 70.153044,
+    "reference_alt": -18.692757,
+    "error_deg": 0.003181
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Jupiter",
+    "reference_az": 72.421059,
+    "reference_alt": -9.389587,
+    "error_deg": 0.031282
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Saturn",
+    "reference_az": 247.668499,
+    "reference_alt": 50.135857,
+    "error_deg": 0.076401
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Uranus",
+    "reference_az": 79.976231,
+    "reference_alt": 74.594808,
+    "error_deg": 0.005517
+  },
+  {
+    "date": "2026-12-14T16:30:00Z",
+    "lat": 18.63,
+    "lon": 73.8,
+    "name": "Neptune",
+    "reference_az": 250.072834,
+    "reference_alt": 43.919409,
+    "error_deg": 0.008794
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Mercury",
+    "reference_az": 270.039467,
+    "reference_alt": -40.534544,
+    "error_deg": 0.005904
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Venus",
+    "reference_az": 277.326232,
+    "reference_alt": -25.977211,
+    "error_deg": 0.007125
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Mars",
+    "reference_az": 151.773469,
+    "reference_alt": -72.958402,
+    "error_deg": 0.002784
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Jupiter",
+    "reference_az": 272.301988,
+    "reference_alt": -36.411842,
+    "error_deg": 0.016858
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Saturn",
+    "reference_az": 114.156438,
+    "reference_alt": -36.364972,
+    "error_deg": 0.075477
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Uranus",
+    "reference_az": 181.231364,
+    "reference_alt": -76.78137,
+    "error_deg": 0.008277
+  },
+  {
+    "date": "2026-06-21T12:00:00Z",
+    "lat": -33.86,
+    "lon": 151.21,
+    "name": "Neptune",
+    "reference_az": 109.902863,
+    "reference_alt": -27.673186,
+    "error_deg": 0.00803
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Mercury",
+    "reference_az": 24.557577,
+    "reference_alt": -43.418441,
+    "error_deg": 0.006066
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Venus",
+    "reference_az": 338.577829,
+    "reference_alt": -30.577602,
+    "error_deg": 0.01539
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Mars",
+    "reference_az": 16.918705,
+    "reference_alt": -44.799541,
+    "error_deg": 0.001258
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Jupiter",
+    "reference_az": 270.41535,
+    "reference_alt": 29.526034,
+    "error_deg": 0.00245
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Saturn",
+    "reference_az": 350.867163,
+    "reference_alt": -38.485423,
+    "error_deg": 0.074614
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Uranus",
+    "reference_az": 306.366383,
+    "reference_alt": -2.432571,
+    "error_deg": 0.006473
+  },
+  {
+    "date": "2026-03-20T00:00:00Z",
+    "lat": 51.5,
+    "lon": -0.12,
+    "name": "Neptune",
+    "reference_az": 353.958404,
+    "reference_alt": -38.848034,
+    "error_deg": 0.002583
+  }
+]
