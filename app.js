@@ -20,8 +20,13 @@ $('gps').onclick=()=>{const fail=()=>$('info').textContent='Location is unavaila
 $('pt').onclick=()=>point(!on);
 $('fact').onclick=()=>card('Astronomy fact',FACTS[f++%FACTS.length]);
 $('close').onclick=()=>$('card').hidden=true;
-[['Planets',PL.map(p=>p.n)],['Constellations',C.map(k=>k.n)],['Stars',S.filter(s=>!s.p).map(s=>s.n).sort()]].forEach(([t,l])=>{
+[['Sun, Moon and planets',PL.map(p=>p.n)],['Constellations',C.map(k=>k.n)],['Stars',S.filter(s=>!s.p).map(s=>s.n).sort()]].forEach(([t,l])=>{
   const g=document.createElement('optgroup');g.label=t;l.forEach(n=>g.append(new Option(n)));$('find').append(g)});
 $('find').onchange=()=>{sel=null;$('card').hidden=true;draw()};
+let allNames=false;
+try{$('culture').value=localStorage.getItem('culture')||'w'}catch(e){}
+$('culture').onchange=()=>{try{localStorage.setItem('culture',$('culture').value)}catch(e){}relabel();draw()};
+relabel();
+$('names').onclick=()=>{allNames=!allNames;draw()};
 addEventListener('resize',draw);setInterval(draw,30000);draw();
 if(typeof navigator!=='undefined'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js');

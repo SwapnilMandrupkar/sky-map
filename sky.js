@@ -1,0 +1,32 @@
+// Sun and Moon (Astronomy Engine, MIT) and 88 constellations (d3-celestial, BSD-3, (c) Olaf Frohn)
+const CON={};let LINES=null;
+const hasAE=typeof Astronomy!=='undefined';
+if(hasAE){
+  const extra=[{n:'Sun',ra:0,dec:0,m:-6,p:true,c:'#ffe066',kind:'our star'},{n:'Moon',ra:0,dec:0,m:-4,p:true,c:'#d8d8d0',kind:'Moon'}];
+  S.push(...extra);PL.unshift(...extra);
+  NOTE.Sun='Never look at the Sun directly, or through binoculars or a telescope, without a proper solar filter.';
+  NOTE.Moon='Craters are sharpest along the line between its day and night sides.';
+  const basic=planets;
+  planets=function(){
+    const now=new Date(),obs=new Astronomy.Observer(+$('lat').value||0,+$('lon').value||0,0);
+    if(!isFinite(obs.latitude))return basic();
+    PL.forEach(p=>{const q=Astronomy.Equator(p.n,now,obs,false,true);p.ra=q.ra*15;p.dec=q.dec});
+    const lit=Math.round(Astronomy.Illumination('Moon',now).phase_fraction*100),wax=Astronomy.MoonPhase(now)<180;
+    PL.find(p=>p.n==='Moon').kind=`Moon ${lit}% lit, ${wax?'waxing':'waning'}`;
+  };
+}
+function drawConstellations(line,w,h){
+  x.strokeStyle='#33507f';
+  LINES.forEach(path=>{const pts=path.map(([ra,dec])=>project(vec({ra,dec}),w,h));pts.slice(1).forEach((p,i)=>line(pts[i],p))});
+  x.fillStyle='#d9b45b';
+  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p)x.fillText(conName(n),p[0],p[1])});
+}
+if(typeof fetch!=='undefined'){
+  const get=f=>fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()});
+  Promise.all([get('constellations.lines.json'),get('constellations.json')]).then(([l,c])=>{
+    LINES=l.features.flatMap(f=>f.geometry.coordinates);
+    c.features.forEach(f=>{const [ra,dec]=f.geometry.coordinates;CON[f.properties.name]={ra,dec}});
+    const g=[...$('find').querySelectorAll('optgroup')].find(g=>g.label==='Constellations');
+    g.replaceChildren(...Object.keys(CON).sort().map(n=>new Option(n)));relabel();draw();
+  }).catch(()=>{$('info').textContent='Full constellation data could not load. Showing the basic set.'});
+}

@@ -13,23 +13,23 @@ function draw(){
   pts=S.map(s=>{const v=vec(s);return{s,v,p:project(v,w,h)}});
   const by=Object.fromEntries(pts.map(o=>[o.s.n,o]));
   x.strokeStyle='#33507f';
-  C.forEach(k=>{k.l.forEach(l=>l.slice(1).forEach((n,i)=>line(by[l[i]].p,by[n].p)));
+  if(LINES)drawConstellations(line,w,h);else C.forEach(k=>{k.l.forEach(l=>l.slice(1).forEach((n,i)=>line(by[l[i]].p,by[n].p)));
     const ps=[...new Set(k.l.flat())].map(n=>by[n].p);
-    if(ps.every(Boolean)){x.fillStyle='#d9b45b';x.fillText(k.n.toUpperCase(),ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length+18)}});
+    if(ps.every(Boolean)){x.fillStyle='#d9b45b';x.fillText(conName(k.n),ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length+18)}});
   pts.forEach(o=>{if(!o.p)return;
-    x.globalAlpha=o.v[2]<0?.25:1;x.fillStyle=o.s.p?'#ffb86b':'#fff';
+    x.globalAlpha=o.v[2]<0?.25:1;x.fillStyle=o.s.p?o.s.c||'#ffb86b':'#fff';
     x.beginPath();x.arc(...o.p,Math.max(1.5,4.5-o.s.m),0,7);x.fill();
-    if(o.s.p||o.s.m<1.5||o.s===sel||fov<60){x.fillStyle='#aebde0';x.fillText(o.s.n,o.p[0],o.p[1]-9)}
+    if(o.s.p||o.s.m<1.5||o.s===sel||fov<60||allNames||indian()&&IN[o.s.n]){x.fillStyle='#aebde0';x.fillText(label(o.s.n),o.p[0],o.p[1]-9)}
   });
   x.globalAlpha=1;
   guide(w,h);
   if(sel){const v=vec(sel),el=Math.asin(v[2])/R,a=(Math.atan2(v[0],v[1])/R+360)%360;
-    $('info').textContent=`${sel.n}: ${sel.p?'planet':'magnitude '+sel.m}, altitude ${el.toFixed(1)}°, azimuth ${a.toFixed(1)}°${el<0?' (below the horizon)':''}`}
+    $('info').textContent=`${label(sel.n)}: ${sel.p?sel.kind||'planet':'magnitude '+sel.m}, altitude ${el.toFixed(1)}°, azimuth ${a.toFixed(1)}°${el<0?' (below the horizon)':''}`}
 }
 function guide(w,h){
   const n=$('find').value;if(!n)return;
-  const k=C.find(k=>k.n===n),list=k?[...new Set(k.l.flat())]:[n];
-  let v=[0,0,0];list.forEach(m=>vec(S.find(s=>s.n===m)).forEach((q,i)=>v[i]+=q));
+  const k=!CON[n]&&C.find(k=>k.n===n),list=k?[...new Set(k.l.flat())]:[n];
+  let v=[0,0,0];list.forEach(m=>vec(CON[m]||S.find(s=>s.n===m)).forEach((q,i)=>v[i]+=q));
   const len=Math.hypot(...v);v=v.map(q=>q/len);
   const a=az*R,e=alt*R,dot=b=>v[0]*b[0]+v[1]*b[1]+v[2]*b[2];
   const X=dot([Math.cos(a),-Math.sin(a),0]),Y=dot([-Math.sin(a)*Math.sin(e),-Math.cos(a)*Math.sin(e),Math.cos(e)]);

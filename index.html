@@ -9,14 +9,17 @@
 <div class="bar">
 <label>Lat <input id="lat" type="number" step="0.01" value="18.63"></label>
 <label>Lon <input id="lon" type="number" step="0.01" value="73.80"></label>
-<select id="find" aria-label="Find me"><option value="">Find me…</option></select><button id="pt">Point mode</button><button id="gps">My location</button><button id="in">＋</button><button id="out">－</button><button id="red">Night mode</button><button id="fact">Fact</button>
+<select id="find" aria-label="Find me"><option value="">Find me…</option></select><select id="culture" aria-label="Sky tradition"><option value="w">Western</option><option value="in">Indian</option></select><button id="names">Star names</button><button id="pt">Point mode</button><button id="gps">My location</button><button id="in">＋</button><button id="out">－</button><button id="red">Night mode</button><button id="fact">Fact</button>
 </div>
 <canvas id="c" aria-label="Sky map"></canvas>
 <div id="card" hidden style="position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--box);border:1px solid #3a4868;border-radius:12px;padding:12px;max-height:40%;overflow:auto"><b id="ct"></b><p id="cx"></p><button id="close">Close</button></div>
 <div id="info">Drag to look around. Tap a star.</div>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" crossorigin="anonymous"></script>
 <script src="data.js"></script>
 <script src="state.js"></script>
 <script src="astro.js"></script>
+<script src="sky.js"></script>
+<script src="indian.js"></script>
 <script src="render.js"></script>
 <script src="sensors.js"></script>
 <script src="app.js"></script>

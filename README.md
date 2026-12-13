@@ -19,4 +19,5 @@ After code changes: npm run www && npx cap sync
 ## Status
 Done: module split, PWA files, Capacitor config, smoke test (npm test).
 Pending: offline and install test on phone, Android build, location permission and sensor check in the Android app, position comparison with Stellarium.
-Known limits: approximate planet positions, limited star catalog, no Moon yet.
+Added: Sun, Moon (with phase), 88 constellations. Libraries load from jsDelivr and are cached for offline use.
+Known limits: limited star catalog; new features not yet checked on a phone or against Stellarium.
