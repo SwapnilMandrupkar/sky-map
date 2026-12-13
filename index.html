@@ -5,15 +5,16 @@
 <meta name="claude:search" content="A simple planetarium sky map of bright stars and constellation lines. Drag or point your phone to look around, zoom, tap a star for details, and switch on a red night mode.">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#050a18"></head><body>
-<header><b>✦ Stargazer</b><button id="openFind">🔍 Search the sky</button></header>
+<meta name="theme-color" content="#080d19"></head><body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><b>Stargazer</b><small class="version">0.1.2</small></div></div><div class="culture-switch" role="group" aria-label="Sky tradition"><button id="modeIndian" aria-pressed="false">Indian</button><button id="modeWestern" aria-pressed="true">Western</button></div></header>
 <main><canvas id="c" aria-label="Sky map"></canvas>
-<div class="float"><button id="in" aria-label="Zoom in">＋</button><button id="out" aria-label="Zoom out">－</button><button id="pt" aria-label="Point mode">🧭</button></div></main>
-<div id="info">Drag to look around. Tap a star.</div>
-<nav><button id="navSky">Sky</button><button id="navFind">Find</button><button id="fact">Fact</button><button id="navSet">Settings</button></nav>
-<div id="card" class="sheet" hidden><b id="ct"></b><p id="cx"></p><button id="close">Close</button></div>
-<div id="findBox" class="sheet" hidden><input id="q" type="search" placeholder="Saturn, Rohini, सप्तर्षी…"><div id="results"></div><select id="find" hidden><option value=""></option></select></div>
-<div id="setBox" class="sheet" hidden>
+<div class="sky-tools"><button id="pt" aria-label="Point mode" aria-pressed="false">🧭</button><div class="zoom-tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div></div>
+<div id="guideStatus" hidden aria-live="off"><div class="guide-copy"><div class="eyebrow">FIND ME</div><div id="guideText"></div><small id="guideDetail"></small></div><button id="stopFind" aria-label="Stop finding">×</button></div></main>
+<div id="info">Drag to explore · Tap a star</div>
+<nav aria-label="Main navigation"><button id="navSky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></svg><span>Sky</span></button><button id="navFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Find me</span></button><button id="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 15a7 7 0 1 1 8 0l-1 2H9Z"/></svg><span>Facts</span></button><button id="navSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Settings</span></button></nav>
+<div id="card" class="sheet" hidden><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><b id="ct"></b><button id="close" class="sheet-close" aria-label="Close details">×</button></div><p id="cx"></p></div>
+<div id="findBox" class="sheet" hidden><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><h2>Find me</h2><button id="closeFind" class="sheet-close" aria-label="Close search">×</button></div><input id="q" type="search" placeholder="Jupiter, Guru, गुरु…" aria-label="Find a celestial object"><p class="hint">Search either naming system. Choose a target and follow the arrow.</p><div id="results"></div><select id="find" hidden><option value=""></option></select></div>
+<div id="setBox" class="sheet" hidden><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><h2>Settings</h2><button id="closeSettings" class="sheet-close" aria-label="Close settings">×</button></div><h3>Sky &amp; layers</h3>
 <label>Sky tradition <select id="culture"><option value="w">Western</option><option value="in">Indian</option></select></label>
 <label><input type="checkbox" data-k="lines" checked> Constellation lines</label>
 <label><input type="checkbox" data-k="con" checked> Constellation names</label>
@@ -23,9 +24,12 @@
 <label><input type="checkbox" data-k="planets" checked> Sun, Moon and planets</label>
 <label><input type="checkbox" data-k="below" checked> Objects below horizon</label>
 <label><input type="checkbox" data-k="dim"> Dim others when selected</label>
-<label>Latitude <input id="lat" type="number" step="0.01" value="18.63"></label>
-<label>Longitude <input id="lon" type="number" step="0.01" value="73.80"></label>
+<h3>Observation location</h3><label>Latitude <input id="lat" type="number" min="-90" max="90" step="any" value="18.63"></label>
+<label>Longitude <input id="lon" type="number" min="-180" max="180" step="any" value="73.80"></label>
 <button id="gps">Use my location</button> <button id="red">Night mode</button>
+<p id="locationStatus">Default location near Pune. Set your actual location before using Find.</p>
+<h3>Pointing &amp; calibration</h3><p id="dataStatus"></p><p id="sensorStatus">Point mode is off.</p><button id="calibrate">Align with a known object</button> <button id="resetCal">Reset alignment</button>
+<p id="calStatus">Alignment correction is off.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" crossorigin="anonymous"></script>
 <script src="data.js"></script>
@@ -33,6 +37,7 @@
 <script src="astro.js"></script>
 <script src="sky.js"></script>
 <script src="indian.js"></script>
+<script src="guidance.js"></script>
 <script src="render.js"></script>
 <script src="sensors.js"></script>
 <script src="app.js"></script>

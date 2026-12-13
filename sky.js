@@ -16,10 +16,11 @@ if(hasAE){
   };
 }
 function drawConstellations(line,w,h){
-  x.strokeStyle='#33507f';
+  x.strokeStyle='#395375';
   if(show.lines)LINES.forEach(path=>{const pts=path.map(([ra,dec])=>project(vec({ra,dec}),w,h));pts.slice(1).forEach((p,i)=>line(pts[i],p))});
-  x.fillStyle='#d9b45b';
-  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p&&show.con&&(show.below||vec(s)[2]>=0))lab(conName(n),...p,'#d9b45b',$('find').value===n?0:5)});
+  x.fillStyle='#b8c6df';
+  if(indian()&&show.con){const v=targetVector('Big Dipper'),p=v&&project(v,w,h);if(p&&(show.below||v[2]>=0))lab(conName('Big Dipper'),...p,'#b8c6df', $('find').value==='Big Dipper'?0:5);}
+  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p&&show.con&&(show.below||vec(s)[2]>=0))lab(conName(n),...p,'#b8c6df',$('find').value===n?0:5)});
 }
 if(typeof fetch!=='undefined'){
   const get=f=>fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -27,6 +28,6 @@ if(typeof fetch!=='undefined'){
     LINES=l.features.flatMap(f=>f.geometry.coordinates);
     c.features.forEach(f=>{const [ra,dec]=f.geometry.coordinates;CON[f.properties.name]={ra,dec}});
     const g=[...$('find').querySelectorAll('optgroup')].find(g=>g.label==='Constellations');
-    g.replaceChildren(...Object.keys(CON).sort().map(n=>new Option(n)));relabel();draw();
+    const selected=$('find').value;g.replaceChildren(...[...new Set([...Object.keys(CON),...C.map(k=>k.n)])].sort().map(n=>new Option(n,n)));$('find').value=selected;relabel();draw();
   }).catch(()=>{$('info').textContent='Full constellation data could not load. Showing the basic set.'});
 }

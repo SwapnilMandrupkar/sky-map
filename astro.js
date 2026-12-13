@@ -18,10 +18,13 @@ function vec(s){
     Math.sin(D)*Math.cos(lat)-Math.cos(D)*Math.sin(lat)*Math.cos(H),
     Math.sin(D)*Math.sin(lat)+Math.cos(D)*Math.cos(lat)*Math.cos(H)];
 }
+function basis(a=az*R,e=alt*R,r=roll){
+  const right=[Math.cos(a),-Math.sin(a),0],up=[-Math.sin(a)*Math.sin(e),-Math.cos(a)*Math.sin(e),Math.cos(e)],forward=[Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)];
+  return {right:right.map((q,i)=>q*Math.cos(r)+up[i]*Math.sin(r)),up:up.map((q,i)=>q*Math.cos(r)-right[i]*Math.sin(r)),forward};
+}
 function project(v,w,h){
-  const a=az*R,e=alt*R,dot=b=>v[0]*b[0]+v[1]*b[1]+v[2]*b[2];
-  const z=dot([Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)]);
+  const b=basis(),dot=u=>v.reduce((s,q,i)=>s+q*u[i],0),z=dot(b.forward);
   if(z<-0.2)return null;
   const k=2/(1+z)*Math.min(w,h)/2/(2*Math.tan(fov*R/4));
-  return [w/2+k*dot([Math.cos(a),-Math.sin(a),0]),h/2-k*dot([-Math.sin(a)*Math.sin(e),-Math.cos(a)*Math.sin(e),Math.cos(e)])];
+  return [w/2+k*dot(b.right),h/2-k*dot(b.up)];
 }

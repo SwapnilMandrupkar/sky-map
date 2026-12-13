@@ -3,10 +3,24 @@
 .split(';').forEach(s=>{const [n,r,d,m]=s.split(',');S.push({n,ra:r*15,dec:+d,m:+m})});
 const IN={Sheratan:'Ashwini अश्विनी',Bharani:'Bharani भरणी',Alcyone:'Krittika कृत्तिका',Aldebaran:'Rohini रोहिणी',Meissa:'Mrigashira मृगशीर्ष',Betelgeuse:'Ardra आर्द्रा',Pollux:'Punarvasu पुनर्वसू','Asellus Australis':'Pushya पुष्य','Epsilon Hya':'Ashlesha आश्लेषा',Regulus:'Magha मघा',Zosma:'P. Phalguni पूर्वा फाल्गुनी',Denebola:'U. Phalguni उत्तरा फाल्गुनी',Algorab:'Hasta हस्त',Spica:'Chitra चित्रा',Arcturus:'Swati स्वाती',Zubenelgenubi:'Vishakha विशाखा',Dschubba:'Anuradha अनुराधा',Antares:'Jyeshtha ज्येष्ठा',Shaula:'Mula मूळ','Kaus Media':'P. Ashadha पूर्वाषाढा',Nunki:'U. Ashadha उत्तराषाढा',Altair:'Shravana श्रवण',Rotanev:'Dhanishta धनिष्ठा','Lambda Aqr':'Shatabhisha शततारका',Markab:'P. Bhadrapada पूर्वाभाद्रपदा',Algenib:'U. Bhadrapada उत्तराभाद्रपदा','Zeta Psc':'Revati रेवती',
 Vega:'Abhijit अभिजित',Polaris:'Dhruva ध्रुव',Canopus:'Agastya अगस्त्य',Sirius:'Lubdhaka व्याध',Capella:'Brahmahridaya ब्रह्महृदय',Mizar:'Vasishtha वसिष्ठ',Alcor:'Arundhati अरुंधती'};
-const RASHI={Aries:'Mesha मेष',Taurus:'Vrishabha वृषभ',Gemini:'Mithuna मिथुन',Cancer:'Karka कर्क',Leo:'Simha सिंह',Virgo:'Kanya कन्या',Libra:'Tula तूळ',Scorpius:'Vrishchika वृश्चिक',Sagittarius:'Dhanu धनु',Capricornus:'Makara मकर',Aquarius:'Kumbha कुंभ',Pisces:'Meena मीन','Ursa Major':'Saptarshi सप्तर्षी',Orion:'Mriga मृग'};
+const RASHI={Aries:'Mesha मेष',Taurus:'Vrishabha वृषभ',Gemini:'Mithuna मिथुन',Cancer:'Karka कर्क',Leo:'Simha सिंह',Virgo:'Kanya कन्या',Libra:'Tula तूळ',Scorpius:'Vrishchika वृश्चिक',Sagittarius:'Dhanu धनु',Capricornus:'Makara मकर',Aquarius:'Kumbha कुंभ',Pisces:'Meena मीन',Orion:'Mriga मृग'};
+// Names are aliases, not new astronomical objects. Rashi names are cultural labels,
+// not a claim that the zodiac sectors equal IAU constellation boundaries.
+const PLANET_IN={Sun:'Surya सूर्य',Moon:'Chandra चंद्र',Mercury:'Budha बुध',Venus:'Shukra शुक्र',Mars:'Mangal मंगळ',Jupiter:'Guru गुरु',Saturn:'Shani शनि',Uranus:'Arun अरुण',Neptune:'Varun वरुण'};
+const EXTRA_ALIASES={Jupiter:'Brihaspati बृहस्पति बृहस्पती गुरू',Mars:'Mangala मंगल',Saturn:'Shani शनी',Moon:'Chand चन्द्र',Polaris:'Dhruva Tara Dhruv ध्रुवतारा', 'Big Dipper':'Saptarshi Saptarishi सप्तर्षी सप्तऋषि',Aldebaran:'Rohini',Meissa:'Mrigashirsha Mrigashira मृगशिरा',Mizar:'Vashistha Vasistha वशिष्ठ',Sirius:'Lubdhaka लुब्धक व्याध'};
+const PATTERNS={'Big Dipper':'Saptarshi सप्तर्षी'};
+// Preserve the built-in Ursa Major drawing and add a distinct seven-star target.
+const dipper=C.find(k=>k.n==='Ursa Major');
+C.push({n:'Big Dipper',l:dipper.l,t:'The seven-star asterism in Ursa Major, called Saptarshi in Indian tradition.'});
 const indian=()=>$('culture').value==='in';
-const label=n=>indian()&&show.nak&&IN[n]||n;
+const traditional=n=>PLANET_IN[n]||PATTERNS[n]||IN[n]||RASHI[n]||'';
+const label=n=>indian()&&(PLANET_IN[n]||PATTERNS[n]||(show.nak&&IN[n])||(show.rashi&&RASHI[n]))||n;
+const displayName=n=>indian()&&traditional(n)||n;
+const aliases=n=>[n,traditional(n),EXTRA_ALIASES[n]||''].join(' ');
 function relabel(){
-  for(const o of $('find').options||[]){const v=o.value,t=indian()&&(IN[v]||RASHI[v]);if(v)o.text=t?`${t} (${v})`:v}
+  for(const o of $('find').options||[]){if(o.value)o.text=displayName(o.value)}
+  $('modeIndian').setAttribute?.('aria-pressed',String(indian()));
+  $('modeWestern').setAttribute?.('aria-pressed',String(!indian()));
+  $('q').placeholder=indian()?'Guru, Dhruva, सप्तर्षी…':'Jupiter, Polaris, Big Dipper…';
 }
-const conName=n=>indian()&&show.rashi&&RASHI[n]||n.toUpperCase();
+const conName=n=>indian()&&(PATTERNS[n]||(show.rashi&&RASHI[n]))||n;
