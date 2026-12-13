@@ -9,19 +9,31 @@ function draw(){
   for(let i=0;i<360;i+=5)line(project([Math.sin(i*R),Math.cos(i*R),0],w,h),project([Math.sin((i+5)*R),Math.cos((i+5)*R),0],w,h));
   x.fillStyle='#8fc98f';
   ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const p=project([Math.sin(i*45*R),Math.cos(i*45*R),0],w,h);if(p)x.fillText(t,p[0],p[1]+16)});
+  labels=[];
   planets();
   pts=S.map(s=>{const v=vec(s);return{s,v,p:project(v,w,h)}});
   const by=Object.fromEntries(pts.map(o=>[o.s.n,o]));
   x.strokeStyle='#33507f';
   if(LINES)drawConstellations(line,w,h);else C.forEach(k=>{k.l.forEach(l=>l.slice(1).forEach((n,i)=>line(by[l[i]].p,by[n].p)));
     const ps=[...new Set(k.l.flat())].map(n=>by[n].p);
-    if(ps.every(Boolean)){x.fillStyle='#d9b45b';x.fillText(conName(k.n),ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length+18)}});
-  pts.forEach(o=>{if(!o.p)return;
-    x.globalAlpha=o.v[2]<0?.25:1;x.fillStyle=o.s.p?o.s.c||'#ffb86b':'#fff';
-    x.beginPath();x.arc(...o.p,Math.max(1.5,4.5-o.s.m),0,7);x.fill();
-    if(o.s.p||o.s.m<1.5||o.s===sel||fov<60||allNames||indian()&&IN[o.s.n]){x.fillStyle='#aebde0';x.fillText(label(o.s.n),o.p[0],o.p[1]-9)}
+    if(ps.every(Boolean)){x.fillStyle='#d9b45b';lab(conName(k.n),ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length+18,'#d9b45b',5)}});
+  const t=$('find').value||(sel&&sel.n);
+  pts.forEach(o=>{const s=o.s,me=s.n===t;
+    if(!o.p||!me&&(s.p&&!show.planets||o.v[2]<0&&!show.below))return;
+    x.globalAlpha=me?1:(o.v[2]<0?.25:1)*(show.dim&&t?.3:1);x.fillStyle=s.p?s.c||'#ffb86b':'#fff';
+    const r=Math.max(1.5,4.5-s.m);x.beginPath();x.arc(...o.p,r,0,7);x.fill();
+    if(me){x.strokeStyle='#6dff9c';x.beginPath();x.arc(...o.p,r+7,0,7);x.stroke()}
+    const nak=indian()&&show.nak&&IN[s.n];
+    if(me||s.p||allNames||nak||s.m<(fov<40?9:fov<60?3:1.5))lab(label(s.n),o.p[0],o.p[1]-r-6,me?'#6dff9c':'#aebde0',me?0:s.p?1:nak?3:4+s.m/10);
   });
   x.globalAlpha=1;
+  const used=[];
+  labels.sort((a,b)=>a.pr-b.pr).forEach(l=>{
+    if(l.px<0||l.px>w||l.py<0||l.py>h)return;
+    const half=(x.measureText(l.t)?.width||0)/2+3,px=Math.min(w-half,Math.max(half,l.px));
+    if(used.some(u=>Math.abs(u[0]-px)<u[2]+half&&Math.abs(u[1]-l.py)<14))return;
+    used.push([px,l.py,half]);x.fillStyle=l.col;x.fillText(l.t,px,l.py);
+  });
   guide(w,h);
   if(sel){const v=vec(sel),el=Math.asin(v[2])/R,a=(Math.atan2(v[0],v[1])/R+360)%360;
     $('info').textContent=`${label(sel.n)}: ${sel.p?sel.kind||'planet':'magnitude '+sel.m}, altitude ${el.toFixed(1)}°, azimuth ${a.toFixed(1)}°${el<0?' (below the horizon)':''}`}

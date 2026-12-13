@@ -1,5 +1,6 @@
-let on=false,got=false,queued=false,timer;
+let on=false,got=false,seen=false,queued=false,timer;
 function orient(e){
+  if(e.alpha!==null)seen=true;
   if(e.alpha===null||e.beta===null||!(e.absolute||e.type==='deviceorientationabsolute'))return;
   got=true;
   const a=e.alpha*R,b=e.beta*R,g=e.gamma*R;
@@ -12,8 +13,8 @@ function orient(e){
   if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();if(!sel)$('info').textContent=`Pointing: azimuth ${az.toFixed(0)}°, altitude ${alt.toFixed(0)}°`})}
 }
 function point(v){
-  on=v;got=false;clearTimeout(timer);$('pt').textContent=v?'Stop pointing':'Point mode';
+  on=v;got=seen=false;clearTimeout(timer);$('pt').textContent=v?'⏹':'🧭';
   ['deviceorientationabsolute','deviceorientation'].forEach(t=>(v?addEventListener:removeEventListener)(t,orient));
   if(v){sel=null;$('info').textContent='Waiting for sensors…';
-    timer=setTimeout(()=>{if(!got){point(false);$('info').textContent='No compass data here. Try opening this in Chrome, or we use the Android app.'}},3000)}
+    timer=setTimeout(()=>{if(!got){point(false);$('info').textContent=seen?'Motion sensor works, but there is no compass heading. Drag the map instead.':'No sensor data. Open in Chrome and allow Motion sensors, or drag the map.'}},3000)}
 }

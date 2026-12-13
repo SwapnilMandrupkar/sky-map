@@ -1,3 +1,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),$=i=>document.getElementById(i),R=Math.PI/180;
 let az=110,alt=40,fov=90,pts=[],sel=null;
 
+
+const show={lines:true,con:true,nak:true,rashi:true,planets:true,below:true,dim:false};
+let labels=[];
+const lab=(t,px,py,col,pr)=>labels.push({t,px,py,col,pr});

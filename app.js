@@ -28,5 +28,5 @@ try{$('culture').value=localStorage.getItem('culture')||'w'}catch(e){}
 $('culture').onchange=()=>{try{localStorage.setItem('culture',$('culture').value)}catch(e){}relabel();draw()};
 relabel();
 $('names').onclick=()=>{allNames=!allNames;draw()};
-addEventListener('resize',draw);setInterval(draw,30000);draw();
+addEventListener('resize',draw);setInterval(()=>{if(typeof document.hidden!=='boolean'||!document.hidden)draw()},30000);draw();
 if(typeof navigator!=='undefined'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js');

@@ -5,8 +5,8 @@ const IN={Sheratan:'Ashwini अश्विनी',Bharani:'Bharani भरणी
 Vega:'Abhijit अभिजित',Polaris:'Dhruva ध्रुव',Canopus:'Agastya अगस्त्य',Sirius:'Lubdhaka व्याध',Capella:'Brahmahridaya ब्रह्महृदय',Mizar:'Vasishtha वसिष्ठ',Alcor:'Arundhati अरुंधती'};
 const RASHI={Aries:'Mesha मेष',Taurus:'Vrishabha वृषभ',Gemini:'Mithuna मिथुन',Cancer:'Karka कर्क',Leo:'Simha सिंह',Virgo:'Kanya कन्या',Libra:'Tula तूळ',Scorpius:'Vrishchika वृश्चिक',Sagittarius:'Dhanu धनु',Capricornus:'Makara मकर',Aquarius:'Kumbha कुंभ',Pisces:'Meena मीन','Ursa Major':'Saptarshi सप्तर्षी',Orion:'Mriga मृग'};
 const indian=()=>$('culture').value==='in';
-const label=n=>indian()&&IN[n]||n;
+const label=n=>indian()&&show.nak&&IN[n]||n;
 function relabel(){
   for(const o of $('find').options||[]){const v=o.value,t=indian()&&(IN[v]||RASHI[v]);if(v)o.text=t?`${t} (${v})`:v}
 }
-const conName=n=>indian()&&RASHI[n]||n.toUpperCase();
+const conName=n=>indian()&&show.rashi&&RASHI[n]||n.toUpperCase();

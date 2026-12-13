@@ -17,9 +17,9 @@ if(hasAE){
 }
 function drawConstellations(line,w,h){
   x.strokeStyle='#33507f';
-  LINES.forEach(path=>{const pts=path.map(([ra,dec])=>project(vec({ra,dec}),w,h));pts.slice(1).forEach((p,i)=>line(pts[i],p))});
+  if(show.lines)LINES.forEach(path=>{const pts=path.map(([ra,dec])=>project(vec({ra,dec}),w,h));pts.slice(1).forEach((p,i)=>line(pts[i],p))});
   x.fillStyle='#d9b45b';
-  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p)x.fillText(conName(n),p[0],p[1])});
+  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p&&show.con&&(show.below||vec(s)[2]>=0))lab(conName(n),...p,'#d9b45b',$('find').value===n?0:5)});
 }
 if(typeof fetch!=='undefined'){
   const get=f=>fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()});
