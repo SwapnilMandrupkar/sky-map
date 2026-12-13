@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stargazer Sky Map</title>
+<meta name="claude:search" content="A simple planetarium sky map of bright stars and constellation lines. Drag or point your phone to look around, zoom, tap a star for details, and switch on a red night mode.">
+<style>
+:root{color-scheme:dark;--bg:#050a18;--fg:#e8eefc;--box:#131c33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center}
+button,input{background:var(--box);color:var(--fg);border:1px solid #3a4868;border-radius:8px;padding:8px;font:inherit}
+input{width:5.5em}
+canvas{flex:1;min-height:0;width:100%;touch-action:none}
+#info{padding:8px;min-height:2.6em}
+body.red{filter:sepia(1) saturate(6) hue-rotate(-50deg) brightness(.7)}
+</style></head><body>
+<div class="bar">
+<label>Lat <input id="lat" type="number" step="0.01" value="18.63"></label>
+<label>Lon <input id="lon" type="number" step="0.01" value="73.80"></label>
+<button id="pt">Point mode</button><button id="gps">My location</button><button id="in">＋</button><button id="out">－</button><button id="red">Night mode</button>
+</div>
+<canvas id="c" aria-label="Sky map"></canvas>
+<div id="info">Drag to look around. Tap a star.</div>
+<script>
+// name, RA (hours), Dec (degrees), magnitude
+const S=`Sirius,6.752,-16.72,-1.46;Canopus,6.399,-52.70,-0.74;Arcturus,14.261,19.18,-0.05;Vega,18.616,38.78,0.03;Capella,5.278,46.00,0.08;Rigel,5.242,-8.20,0.13;Procyon,7.655,5.22,0.34;Betelgeuse,5.919,7.41,0.5;Achernar,1.629,-57.24,0.46;Altair,19.846,8.87,0.76;Aldebaran,4.599,16.51,0.86;Antares,16.490,-26.43,1.0;Spica,13.420,-11.16,0.97;Pollux,7.755,28.03,1.14;Fomalhaut,22.961,-29.62,1.16;Deneb,20.690,45.28,1.25;Regulus,10.140,11.97,1.39;Castor,7.577,31.89,1.58;Bellatrix,5.419,6.35,1.64;Elnath,5.438,28.61,1.65;Alnilam,5.604,-1.20,1.69;Alnitak,5.679,-1.94,1.77;Mintaka,5.533,-0.30,2.23;Saiph,5.796,-9.67,2.09;Polaris,2.530,89.26,1.98;Dubhe,11.062,61.75,1.79;Merak,11.031,56.38,2.37;Phecda,11.897,53.69,2.44;Megrez,12.257,57.03,3.31;Alioth,12.900,55.96,1.77;Mizar,13.399,54.93,2.23;Alkaid,13.792,49.31,1.86;Caph,0.153,59.15,2.27;Schedar,0.675,56.54,2.24;Gamma Cas,0.945,60.72,2.47;Ruchbah,1.430,60.24,2.68;Segin,1.907,63.67,3.37;Sadr,20.370,40.26,2.23;Albireo,19.512,27.96,3.1;Gienah Cyg,20.770,33.97,2.48;Delta Cyg,19.750,45.13,2.87;Alpheratz,0.140,29.09,2.06;Scheat,23.063,28.08,2.42;Markab,23.079,15.21,2.49;Algenib,0.220,15.18,2.83;Mirach,1.162,35.62,2.05;Almach,2.065,42.33,2.26;Hamal,2.120,23.46,2.0;Mirfak,3.405,49.86,1.8;Algol,3.136,40.96,2.1;Alhena,6.629,16.40,1.93;Adhara,6.977,-28.97,1.5;Mirzam,6.378,-17.96,1.98;Wezen,7.140,-26.39,1.83;Alcyone,3.791,24.11,2.87;Diphda,0.726,-17.99,2.04`
+.split(';').map(s=>{const [n,r,d,m]=s.split(',');return{n,ra:r*15,dec:+d,m:+m}});
+const L='Betelgeuse-Bellatrix-Mintaka-Alnilam-Alnitak-Betelgeuse|Mintaka-Rigel-Saiph-Alnitak|Dubhe-Merak-Phecda-Megrez-Dubhe|Megrez-Alioth-Mizar-Alkaid|Caph-Schedar-Gamma Cas-Ruchbah-Segin|Deneb-Sadr-Albireo|Delta Cyg-Sadr-Gienah Cyg|Alpheratz-Scheat-Markab-Algenib-Alpheratz-Mirach-Almach|Sirius-Mirzam|Sirius-Wezen-Adhara|Castor-Pollux'.split('|').map(l=>l.split('-'));
+const c=document.getElementById('c'),x=c.getContext('2d'),$=i=>document.getElementById(i),R=Math.PI/180;
+let az=110,alt=40,fov=90,pts=[],sel=null;
+
+function vec(s){
+  const lat=(+$('lat').value)*R,d=Date.now()/86400000+2440587.5-2451545;
+  const H=(280.46061837+360.98564736629*d+(+$('lon').value)-s.ra)*R,D=s.dec*R;
+  return [-Math.cos(D)*Math.sin(H),
+    Math.sin(D)*Math.cos(lat)-Math.cos(D)*Math.sin(lat)*Math.cos(H),
+    Math.sin(D)*Math.sin(lat)+Math.cos(D)*Math.cos(lat)*Math.cos(H)];
+}
+function project(v,w,h){
+  const a=az*R,e=alt*R,dot=b=>v[0]*b[0]+v[1]*b[1]+v[2]*b[2];
+  const z=dot([Math.sin(a)*Math.cos(e),Math.cos(a)*Math.cos(e),Math.sin(e)]);
+  if(z<-0.2)return null;
+  const k=2/(1+z)*Math.min(w,h)/2/(2*Math.tan(fov*R/4));
+  return [w/2+k*dot([Math.cos(a),-Math.sin(a),0]),h/2-k*dot([-Math.sin(a)*Math.sin(e),-Math.cos(a)*Math.sin(e),Math.cos(e)])];
+}
+function draw(){
+  const w=c.clientWidth,h=c.clientHeight,q=devicePixelRatio||1;
+  c.width=w*q;c.height=h*q;x.scale(q,q);x.font='12px system-ui';x.textAlign='center';
+  const line=(a,b)=>{if(a&&b){x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}};
+  x.strokeStyle='#4c6a4c';
+  for(let i=0;i<360;i+=5)line(project([Math.sin(i*R),Math.cos(i*R),0],w,h),project([Math.sin((i+5)*R),Math.cos((i+5)*R),0],w,h));
+  x.fillStyle='#8fc98f';
+  ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const p=project([Math.sin(i*45*R),Math.cos(i*45*R),0],w,h);if(p)x.fillText(t,p[0],p[1]+16)});
+  pts=S.map(s=>{const v=vec(s);return{s,v,p:project(v,w,h)}});
+  const by=Object.fromEntries(pts.map(o=>[o.s.n,o]));
+  x.strokeStyle='#33507f';
+  L.forEach(l=>l.slice(1).forEach((n,i)=>line(by[l[i]].p,by[n].p)));
+  pts.forEach(o=>{if(!o.p)return;
+    x.globalAlpha=o.v[2]<0?.25:1;x.fillStyle='#fff';
+    x.beginPath();x.arc(...o.p,Math.max(1.5,4.5-o.s.m),0,7);x.fill();
+    if(o.s.m<1.5||o.s===sel||fov<60){x.fillStyle='#aebde0';x.fillText(o.s.n,o.p[0],o.p[1]-9)}
+  });
+  x.globalAlpha=1;
+  if(sel){const v=vec(sel),el=Math.asin(v[2])/R,a=(Math.atan2(v[0],v[1])/R+360)%360;
+    $('info').textContent=`${sel.n}: magnitude ${sel.m}, altitude ${el.toFixed(1)}°, azimuth ${a.toFixed(1)}°${el<0?' (below the horizon)':''}`}
+}
+const P=new Map();let moved=0,gap=0;
+const zoom=f=>{fov=Math.min(120,Math.max(20,fov*f));draw()};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;gap=0};
+c.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;
+  const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(P.size===2){const [a,b]=[...P.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap&&g)zoom(gap/g);gap=g;moved=99;return}
+  if(on){draw();return}
+  const k=fov/Math.min(c.clientWidth,c.clientHeight);az=(az-dx*k+360)%360;alt=Math.min(89,Math.max(-20,alt+dy*k));draw()};
+c.onpointerup=e=>{P.delete(e.pointerId);gap=0;if(moved>8)return;
+  const r=c.getBoundingClientRect(),dist=o=>o.p?Math.hypot(o.p[0]-e.clientX+r.left,o.p[1]-e.clientY+r.top):1e9;
+  const best=pts.reduce((a,b)=>dist(b)<dist(a)?b:a);if(dist(best)<28){sel=best.s;draw()}};
+c.onpointercancel=e=>P.delete(e.pointerId);
+c.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)};
+$('in').onclick=()=>zoom(.8);$('out').onclick=()=>zoom(1.25);
+$('red').onclick=()=>document.body.classList.toggle('red');
+$('lat').oninput=$('lon').oninput=draw;
+$('gps').onclick=()=>{const fail=()=>$('info').textContent='Location is unavailable here. Type your latitude and longitude instead.';
+  if(!navigator.geolocation)return fail();
+  navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(2);$('lon').value=p.coords.longitude.toFixed(2);draw()},fail)};
+let on=false,got=false,queued=false,timer;
+function orient(e){
+  if(e.alpha===null||e.beta===null||!(e.absolute||e.type==='deviceorientationabsolute'))return;
+  got=true;
+  const a=e.alpha*R,b=e.beta*R,g=e.gamma*R;
+  const E=-(Math.cos(a)*Math.sin(g)+Math.sin(a)*Math.sin(b)*Math.cos(g));
+  const N=-(Math.sin(a)*Math.sin(g)-Math.cos(a)*Math.sin(b)*Math.cos(g));
+  const U=-Math.cos(b)*Math.cos(g);
+  const diff=((Math.atan2(E,N)/R-az+540)%360)-180;
+  az=(az+diff*.2+360)%360;
+  alt+=(Math.max(-89,Math.min(89,Math.asin(Math.max(-1,Math.min(1,U)))/R))-alt)*.2;
+  if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw();if(!sel)$('info').textContent=`Pointing: azimuth ${az.toFixed(0)}°, altitude ${alt.toFixed(0)}°`})}
+}
+function point(v){
+  on=v;got=false;clearTimeout(timer);$('pt').textContent=v?'Stop pointing':'Point mode';
+  ['deviceorientationabsolute','deviceorientation'].forEach(t=>(v?addEventListener:removeEventListener)(t,orient));
+  if(v){sel=null;$('info').textContent='Waiting for sensors…';
+    timer=setTimeout(()=>{if(!got){point(false);$('info').textContent='No compass data here. Try opening this in Chrome, or we use the Android app.'}},3000)}
+}
+$('pt').onclick=()=>point(!on);
+addEventListener('resize',draw);setInterval(draw,30000);draw();
+</script></body></html>
