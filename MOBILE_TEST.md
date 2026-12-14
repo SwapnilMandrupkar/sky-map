@@ -88,3 +88,37 @@ Report device model, browser, app version, screenshots, and whether sensor statu
 4. Weather → Load weather forecast. Check forecast source/freshness, clouds, visibility, humidity, dew point, seven observing nights and twilight. If unavailable, no invented score should appear; planner works offline. Try changing observer location; old forecast must not be reused at a different rounded location.
 5. Change Bortle only if known; compare a candidate location by entering coordinates and explicitly requesting its forecast. Compare weather only, not actual sky darkness.
 6. Recheck Indian/Western, all Indian screens, settings Apply, Point and Find Me, portrait and landscape. Test Sun/Moon with the external astronomy script blocked if practical (approximate fallback, Sun guidance remains disabled).
+
+## v0.9.0 combined preview — acceptance
+1. Deploy full ZIP root to GitHub Pages; verify header 0.9.0; backup My Universe before clearing storage. Keep three navigation tabs. Verify Point, Find, Indian/Panchang, Tonight/weather, My Universe and time travel still work.
+2. Discover → Observe & identify → My Balcony Sky. Create a profile with GPS or known coordinates, direction east (90°), span 90°, obstruction east 20°. Save and activate. Check Discover from this balcony, then ignore the profile in filters; compare outputs. Look for dashed obstruction boundary on sky. Deactivate before moving to another place. Confirm persistence after reload.
+3. Sky discovery: use Now / Next dark window; test filters, Surprise me, object details and Find now. No result is reasonable in daylight. Confirm weather absence is explicit.
+4. Identify a photo: upload a real sharp, uncropped JPEG of Orion, tap Betelgeuse and Rigel and choose matching names; match. Check labels against your photograph. Try wrong anchors/blank photo; do not treat uncertain labels as confirmed. Try camera picker and save annotated PNG. No photo upload expected.
+5. Mystery: enter time UTC and true azimuth/elevation for a known bright object; compare candidate shortlist. Select steady motion and check that app explains uncertainty rather than naming a satellite. Try invalid inputs.
+6. Discover → Professional astronomy → Deep-sky catalogue. Search M31, NGC 224, Orion Nebula, IC 434. Test filters and live Find; switch markers on/off. Check below-horizon behavior. Add to list and check My Universe contextual actions.
+7. Import a licensed JSON file with a new ID and valid coordinates. Verify search and import persistence. Reject duplicate ID, invalid latitude/declination, empty magnitude if nonnumeric. Max 500 custom entries.
+8. Equipment: enter 650 mm focal length, 130 mm aperture, 25 mm eyepiece, 50° apparent FOV, Barlow 1. Expect 26×, 5 mm exit pupil and 1.92° approximate true FOV. Save; enable optional FOV and zoom in. Deactivate overlay afterwards.
+9. Astrophotography: 24 mm lens, crop 1, 4 µm pixels; expect ~20.8 s 500-rule and 34.38 arcsec/pixel. Select a different target and check planning. Estimates only; never point optics at Sun without proper solar filter.
+10. Observation lists: create, remove, export and import; verify local persistence. Test portrait, landscape, settings Apply, return navigation. No native hardware or full blind photo recognition claimed.
+
+## v0.10.0 — Phase 4 acceptance
+
+1. Deploy complete ZIP, verify header v0.10.0. Confirm only Sky, Tonight, Discover tabs. Back up My Universe before clearing cache/storage.
+2. Set real observer coordinates and timezone on phone. Tonight → Sky events; Discover → Sky events. Back returns to the appropriate destination.
+3. Calendar → 2027 → Eclipses: five events including Feb 6 annular and Aug 2 total solar eclipses. Verify local circumstances are explicitly distinguished from global maximum. No Find Sun button. Do not use unfiltered optics for solar viewing.
+4. Calendar filters and Rare Event Radar; open a close approach and view simulated sky, then return Live sky. Check that real Point/Find remain functional.
+5. Meteor showers: choose Geminids, select observing date and expand custom window (e.g. 19:30–21:00). Check radiant elevation/direction, ideal rate warning, Moon/cloud availability. Find radiant (reference only), then stop Find. Count/undo/save actual session; export JSON; check Universe Passport sky event counts. Sessions stored separately from My Universe backup.
+6. Save an upcoming event reminder; confirm My Universe → Reminders. Export .ics and verify correct time in personal calendar. Web reminders only while app is open; quiet hours still apply.
+7. Satellite passes: set location, choose ISS and fetch recent CelesTrak data. Confirm ID, epoch, no stale estimates. Predict next 48 h; compare with a trusted independent pass service for your exact location/time. Actual visible pass requires illumination, darkness, suitable weather, brightness, clear horizon. If the network/CORS fails, import one recent OMM JSON or valid TLE from CelesTrak. Do not use historical elements for current passes. Requests are rate-limited per ID/name.
+8. If fresh elements and SGP4 library are available, track current position, check guide changes while phone moves, and log a real sighting manually only if seen. Test Tiangong and an exact Starlink/Indian satellite ID or name. No full train prediction. Open Mystery object and compare saved satellite records.
+9. Verify previous Point Mode, Indian astronomy, Panchang, Tonight forecast, My Universe, Time Travel, Discovery and professional tools. Test portrait/landscape. Check browser refresh, storage, service-worker update and offline calendar.
+
+## v0.11.0 Phase 8 — device acceptance
+1. Confirm v0.11.0. Open Discover → Teach Me Sky Reading. Explore all 12 lessons in chart practice, including Saptarshi → Dhruva and Mriga → Lubdhaka.
+2. At night from a safe stationary position, confirm location. Choose a lesson marked available, start live guidance and allow sensors. Move phone left/right/up/down and past target; arrow reverses. Confirm only if actually seen. Repeat next star. Inspect dashed path and Remember this cue. Check current Indian names and prior culture restoration.
+3. Start a no-arrow challenge; verify labels/route/arrows hidden. Try a wrong direction, Check alignment, then Hint. Hint-assisted completions are not counted as independent challenges. Skip must not complete the lesson. Pause and resume from Discover; switching main navigation pauses the session.
+4. Try a lesson during daylight or with a below-horizon target. Confirm the app does not claim visual alignment. Deny motion permission; check Retry Point. On narrow and landscape screens confirm reticle is not covered.
+5. Guided journeys: choose 5/15/30/60 minutes and type. Test balcony, unseen-only, unavailable weather and no visible candidates. Confirm only real sightings, optionally log them via the results page; practice progress must not inflate observation counts.
+6. Voice: enable in Guided journeys & kids → Voice guidance. Test installed English/Hindi/Marathi voices, speed, left/right/up/down, throttling and stop/pause. Full narration English only. Some browsers may not support speech.
+7. Little Astronaut: planet facts, Connect the Stars, Guess the Planet, Moon phase order and real-sky treasure hunt. Adult supervision for children outdoors.
+8. Universe Passport: confirm learning progress separate from observations; reload and verify. My Universe backup does not include the separate learning record yet. Check old Phase 1–7/9/10 workflows.

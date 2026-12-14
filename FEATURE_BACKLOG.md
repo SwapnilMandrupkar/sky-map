@@ -72,3 +72,28 @@
 | Full Milky Way, galaxies, exoplanets, nebula/black-hole explorer | Pending |
 | Eclipse reconstruction, proper motion, precession visualization, spaceflight | Pending |
 | Mobile acceptance | Pending |
+
+## v0.9.0 core Phase 5 / 6 / 10 coverage
+- DIS: current/next window discovery, bright stars, planets, patterns, deep sky, new targets, Surprise me, approximate weather/Bortle and elevation cues; deferred full seasonal/rare-event/alert engine and dedicated double-star ranking.
+- BAL: multiple manual viewing profiles, true-north sector, elevation limits, eight obstruction heights, filtered discovery and guide warning; deferred automated camera/terrain obstruction mapping and background visibility alerts.
+- VIS: geometric visibility + inherited forecast/sky score and Bortle heuristic; deferred calibrated naked-eye simulation, surface-brightness models, measured light pollution and seeing.
+- IMG: local file/camera picker, candidate detection, two named anchors, estimated orientation/FOV, candidate labels, annotated PNG; deferred blind all-sky solving, EXIF, lens distortion, planet/constellation classification and real-photo verification.
+- MYS: time/direction/uncertainty shortlist and general motion/blink heuristics; deferred aircraft/satellite datasets, specific ISS/Starlink/meteor IDs, video analysis and unidentified log.
+- PRO/TEL: selected Messier/NGC/IC targets, custom JSON catalogue import, filters, coordinates, equipment profiles, approximate optics, optional FOV, nearby star references, observing list import/export; deferred comprehensive catalogues, variable/binary/pulsar/quasar datasets, multiwavelength survey, motorized telescope integration, equipment-specific calibrated recommendations and formal observation formats.
+- PHO: basic camera/exposure calculators and target observation window; deferred camera-specific controls, foreground planner, star trails/Milky Way specialized tools, stacking, noise reduction and astrophotography gallery.
+
+### Phase 4 core web release v0.10.0
+
+Delivered: filtered offline event calendar (EVT-01–13 subset, EVT-17–24, historical coverage 2025–2035), meteor guide (MET-01/02/03/04/05/06/07/08/10/11/12/13/15/16/22, estimates not true rates), individual satellite lookup/import and tracking integration (SAT-01/02/03/04/05/06/07/08/12/13/20 with real service validation pending; Starlink and Indian satellites by specific ID/name), rule-based rare event radar (RAR-01/02/07/08 subset), reminders and calendar export. Cross-phase meteor session counts and satellite observation logging, Mystery object cached-orbit candidate comparison, event time simulation except solar eclipse.
+
+Pending: authoritative year-specific meteor forecasts and radiant drift; calibrated local meteor rate; fireball/community reports, synthetic meteor animation, automatic background notifications; eclipse contact verification, event occultations/transits/comets; local rarity ranking and true recurrence estimates; full Starlink trains, satellite brightness, spacecraft launch schedules, satellite orbit animations, exact pass contacts, independent SGP4/real API validation and device sensor tests. Phase 8 and Phase 11 core web implementation remain pending; Android follows stable web.
+
+## Phase 8 selected learning release (v0.11.0)
+| Module | Delivered | Remaining |
+|---|---|---|
+| TR | Local visible-target tours, duration and type filters, balcony and unseen-object filter, live guidance, skip/pause/resume and explicit log action | Custom/shareable and meteor tours, saved session restore across reload |
+| NAV voice | Browser speech synthesis, throttle, English/Hindi/Marathi direction phrases | Native/audio validation, full multilingual narration |
+| KID | Kids hub, planet facts, adult-supervision guidance | Formal learning levels, more lessons, accessibility validation |
+| Games | Connect Saptarshi, guess planets, lunar sequence and treasure hunt | Additional games, richer illustrated learning |
+| TMS | 12 reference-star routes, chart/live/challenge modes, projected path, progress, hints, memory cues | Expanded traditional knowledge research, automatic alternatives, Time Travel lesson integration, backup/sync |
+| 8.5–8.8 | Not selected | Standalone quiz, AI assistant, Science Lab, daily missions |

@@ -16,7 +16,7 @@ const indian=()=>$('culture').value==='in';
 const traditional=n=>PLANET_IN[n]||PATTERNS[n]||IN[n]||'';
 const label=n=>{if(!indian())return n;const v=PLANET_IN[n]||PATTERNS[n]||(show.indNames&&IN[n]&&!REF_LABELS[n]&&(n!=='Vega'||show.abhijit)?IN[n]:'')||(show.nak&&REF_LABELS[n]?IN[n]:'');return v?formatIndian(v,n):n;};
 const displayName=n=>{const o=indObject(n);return o?groupName(o):indian()&&traditional(n)?formatIndian(traditional(n),n):n;};
-const aliases=n=>{const o=indObject(n);return o?groupAliases(o):[n,traditional(n),EXTRA_ALIASES[n]||'',typeof hipAliases!=='undefined'?hipAliases.get(n)||'':''].join(' ')};
+const aliases=n=>{const o=indObject(n);return o?groupAliases(o):[n,traditional(n),EXTRA_ALIASES[n]||'',typeof hipAliases!=='undefined'?hipAliases.get(n)||'':'',globalThis.advancedAliases?.(n)||''].join(' ')};
 function relabel(){
   for(const o of $('find').options||[]){if(o.value)o.text=displayName(o.value)}
   $('modeIndian').setAttribute?.('aria-pressed',String(indian()));

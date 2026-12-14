@@ -23,7 +23,7 @@ function draw(){
   if(LINES)drawConstellations(line,w,h);else C.forEach(k=>{if(k.n==='Big Dipper'||(indian()&&k.n==='Ursa Major')){if(k.n!=='Big Dipper'||!indian())return;} if(show.lines)k.l.forEach(l=>l.slice(1).forEach((n,i)=>skyLine(by[l[i]]?.v,by[n]?.v,line,w,h)));
     const ps=[...new Set(k.l.flat())].map(n=>by[n]?.p);
     if(show.con&&(!indian()||show.westernNames||k.n==='Big Dipper')&&ps.every(Boolean)&&(show.below||targetVector(k.n)?.[2]>=0)){x.fillStyle='#b8c6df';lab(conName(k.n),ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length+18,'#b8c6df',5)}});
-  const t=$('find').value||(sel&&sel.n);
+  const t=(typeof learningBlind==='function'&&learningBlind())?null:$('find').value||(sel&&sel.n);
   const group=C.find(k=>k.n===t);
   if(group){x.strokeStyle='#a6e7cc';x.lineWidth=1.8;group.l.forEach(l=>l.slice(1).forEach((n,i)=>skyLine(by[l[i]]?.v,by[n]?.v,line,w,h)));x.lineWidth=1;}
   if(t&&CON[t]&&!group){const v=targetVector(t),p=v&&project(v,w,h);if(p&&(show.below||v[2]>=0)){x.strokeStyle='#a6e7cc';x.beginPath();x.arc(...p,13,0,7);x.stroke();lab(conName(t),p[0],p[1]-17,'#a6e7cc',0);}}
@@ -41,9 +41,10 @@ function draw(){
   x.globalAlpha=1;
   const used=[];
   const guideBox=$('guideStatus'),tools=document.querySelector?.('.sky-tools');
-  const panelHeight=$('find').value?(guideBox.hidden?105:(guideBox.offsetHeight||105)+14):0;
+  const lh=$('lessonHud');const panelHeight=lh&&!lh.hidden?lh.offsetHeight+12:$('find').value?(guideBox.hidden?105:(guideBox.offsetHeight||105)+14):0;
   const toolRect=tools?.getBoundingClientRect?.(),canvasRect=c.getBoundingClientRect?.(),viewRect=document.querySelector?.('.view-controls')?.getBoundingClientRect?.(),pointRect=!$('pointStatus').hidden?$('pointStatus').getBoundingClientRect?.():null;
   labels.sort((a,b)=>a.pr-b.pr).forEach(l=>{
+    if(typeof learningBlind==='function'&&learningBlind())return;
     const cap=skyPreset==="simple"?Math.max(7,Math.floor(w*h/23000)):skyPreset==="standard"?Math.max(14,Math.floor(w*h/13000)):Infinity;
     if(l.pr>0&&used.length>=cap)return;
     if(l.px<0||l.px>w||l.py<14||l.py>h-3||l.py>h-panelHeight-3)return;
@@ -65,6 +66,7 @@ function guide(w,h){
   $('guideText').textContent=msg;
   $('guideDetail').textContent=`${name} · ${g.sep.toFixed(1)}° away · ${live?'Live pointing':'Manual / waiting'}${!locationConfirmed?' · default location':''}${ready?' · estimated':''}${!hasAE?' · basic ephemeris':''}`;
   box.classList?.toggle('aligned',ready&&g.aligned);
+  if(typeof learningNoArrow==='function'&&learningNoArrow())return;
   x.save();x.strokeStyle=x.fillStyle=ready&&g.aligned?'#6dff9c':ready?'#a6e7cc':'#a9d5ff';x.lineWidth=2;x.translate(w/2,h/2);
   x.beginPath();x.arc(0,0,27,0,2*Math.PI);x.stroke();
   if(!g.below&&n!=='Sun'&&(!on||live)&&!g.aligned){x.rotate(g.angle);x.beginPath();x.moveTo(75,0);x.lineTo(48,-16);x.lineTo(48,-6);x.lineTo(32,-6);x.lineTo(32,6);x.lineTo(48,6);x.lineTo(48,16);x.closePath();x.fill()}

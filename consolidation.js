@@ -2,10 +2,10 @@
 const presetConfig={simple:{lines:true,con:true,nak:false,rashi:false,nakPatterns:false,nakSectors:false,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:false},standard:{lines:true,con:true,nak:true,rashi:false,nakPatterns:true,nakSectors:false,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:false},detailed:{lines:true,con:true,nak:true,rashi:true,nakPatterns:true,nakSectors:true,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:true}};
 try{const v=localStorage.getItem('skyPreset');skyPreset=v&&['simple','standard','detailed','custom'].includes(v)?v:localStorage.getItem('show')||localStorage.getItem('allNames')?'custom':'simple';}catch(e){}
 let settingsReturn=null,cardReturn=null,tonOrigin='tonight',indOrigin='discover';
-const pageIds=['discoverBox','indBox','tonightBox','setBox','universeBox','spaceBox'];
+const pageIds=['discoverBox','indBox','tonightBox','setBox','universeBox','spaceBox','advancedBox','eventsBox','learnBox'];
 function syncNavigation(){
  const p=pageIds.find(id=>!$(id).hidden);document.body.classList.toggle('page-open',!!p);
- const dest=p==='tonightBox'?tonOrigin:p==='discoverBox'||p==='indBox'||p==='universeBox'||p==='spaceBox'?'discover':p==='setBox'&&settingsReturn?settingsReturn.dest:'sky';
+ const dest=p==='eventsBox'?(typeof eventOrigin!=='undefined'?eventOrigin:'tonight'):p==='tonightBox'?tonOrigin:p==='discoverBox'||p==='indBox'||p==='universeBox'||p==='spaceBox'||p==='advancedBox'||p==='learnBox'?'discover':p==='setBox'&&settingsReturn?settingsReturn.dest:'sky';
  for(const [id,key] of [['navSky','sky'],['navTonight','tonight'],['navDiscover','discover']]){if(key===dest)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');}
  if(!p)requestAnimationFrame(draw);
 }

@@ -1,6 +1,7 @@
-v0.8.0 — executed test outputs
+Stargazer v0.9.0 combined core Phases 5, 6, 10
+All JavaScript syntax checks passed.
 
-> stargazer@0.8.0 test
+> stargazer@0.9.0 test
 > node test.js
 
 Smoke test passed
@@ -15,7 +16,46 @@ PASS: Tonight planning, filters, object details, bilingual library Find, mocked 
 PASS: Phase 3.5 three destinations, layer presets and synced preferences, grouped settings, dedicated Indian pages, separate seven-night forecast.
 PASS: standalone Point, actual dispatched simulated orientation events, map movement, stop/restart, bilingual Find, overshoot, alignment, permission denial, responsive layouts, no page errors.
 PASS: journal create/edit/delete, duplicate sighting counts, passport, goal, favorites, location, reminder/quiet settings, calendar generation, backup validation/restore, simulated storage reload, photo compression, layouts and three-tab navigation; no page errors.
-PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; prior v0.6.0 preferences preserved; settings return path; layouts 320px to desktop; no JavaScript page errors.
 PASS: Phase 7 orbit geometry, star distance, light delay, date bounds, time simulation, forward/pause/reverse/live, live-mode separation, solar controls and moon list, 3D Saptarshi, cosmic time, two-location sky comparison, scale and responsive layout. No browser page errors.
-All JavaScript files passed node --check.
-Browser tests use local inlined code and simulated data; no live external services or physical sensor verification.
+PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; prior v0.6.0 preferences preserved; settings return path; layouts 320px to desktop; no JavaScript page errors.
+PHOTO: Estimated horizontal field: 35.0°. 5 additional positional matches. This is an assisted estimate, not a blind 
+PASS: horizon wrap and obstruction, equipment math, catalogue coordinates, balcony save/activation, discovery, mystery classifications, synthetic image detection and assisted match, deep-sky details/search/Find, session list, equipment overlay, photography, responsive layout, three tabs. No page errors.
+Custom catalogue import also tested with a synthetic entry. All browser tests use inline assets, simulated localStorage, blocked external requests and simulated motion. Photo fixture is synthetic Orion, not a real photograph. Device sensor accuracy and live external data remain unverified.
+
+=== Phase 4 v0.10.0 ===
+--- sg4node.log ---
+
+> stargazer@0.10.0 test
+> node test.js
+
+Smoke test passed
+Guidance, orientation and naming tests passed
+Catalogue fixture and 21 independent reference regression cases passed
+Offline ephemeris vs Swiss Ephemeris: 72 cases, max Moon 0.0746 Sun 0.0123 ayanamsa 0.0040 Nakshatra matches 72
+Phase 2 tests passed
+Approximate rise/set vs Swiss Ephemeris: 12 cases, max difference 0.58 minutes
+Phase 3 planning, offline Sun/Moon, forecast parsing, score, filtering and twilight tests passed
+--- sg4browser.log ---
+PASS: Phase 2 library, Nakshatra & Rashi Find, language, sector overlay, Moon simulation, Panchang, comparison.
+PASS: Tonight planning, filters, object details, bilingual library Find, mocked weather, comparison, location invalidation, offline failure and responsive layout.
+PASS: Phase 3.5 three destinations, layer presets and synced preferences, grouped settings, dedicated Indian pages, separate seven-night forecast.
+PASS: standalone Point, actual dispatched simulated orientation events, map movement, stop/restart, bilingual Find, overshoot, alignment, permission denial, responsive layouts, no page errors.
+--- sg4u.log ---
+PASS: journal create/edit/delete, duplicate sighting counts, passport, goal, favorites, location, reminder/quiet settings, calendar generation, backup validation/restore, simulated storage reload, photo compression, layouts and three-tab navigation; no page errors.
+--- sg4ex.log ---
+PASS: Phase 7 orbit geometry, star distance, light delay, date bounds, time simulation, forward/pause/reverse/live, live-mode separation, solar controls and moon list, 3D Saptarshi, cosmic time, two-location sky comparison, scale and responsive layout. No browser page errors.
+--- sg4adv.log ---
+PHOTO: Estimated horizontal field: 35.0°. 5 additional positional matches. This is an assisted estimate, not a blind 
+PASS: horizon wrap and obstruction, equipment math, catalogue coordinates, balcony save/activation, discovery, mystery classifications, synthetic image detection and assisted match, deep-sky details/search/Find, session list, equipment overlay, photography, responsive layout, three tabs. No page errors.
+--- sg4p.log ---
+PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; prior v0.6.0 preferences preserved; settings return path; layouts 320px to desktop; no JavaScript page errors.
+--- sg4events.log ---
+PASS: 1345 sorted catalogue events, 15 shower definitions, 2027 eclipse dates checked against NASA, Geminids and cross-year Quadrantids, local viewing bounds.
+PASS: events via Tonight, calendar filter, eclipse safety/offline fallback, reminder/ICS, rare radar, meteor guide, counter persistence, radiant Find.
+PASS: OMM validation/import, freshness, synthetic pass search and optical filter workflow, live target integration with mocked library, stale refusal, network failure and layout. Real SGP4 and CelesTrak NOT tested.
+Limitations: local mocked browser storage, fixture forecasts and simulated orientation. Satellite adapter provides synthetic positions for workflow tests only, NOT real SGP4, CelesTrak, orbital accuracy or visibility validation. Local solar eclipse engine path untested; offline fallback and solar safety checked. Calendar 2027 eclipse dates checked against NASA. Actual deployment, physical sensors, live external services and service-worker persistence pending.
+
+=== v0.11.0 Phase 8 (current run) ===
+Node syntax checks, npm test: PASS (prior smoke, guidance, astronomical reference cases, Panchang, rise/set, weather planner).
+Browser regressions: browser_test.py PASS (Phases 1/2/3/3.5); events_test.py PASS (synthetic satellite integration only); universe_test.py PASS; exploration_test.py PASS; advanced_test.py PASS; persistence_test.py PASS.
+learning_test.py PASS: 12 routes with valid catalogue IDs; chart completion; simulated left/right/up/alignment; four-step Orion → Sirius live route, target transitions; no false sighting; wrong-direction challenge, hint, pause/resume, skip; tour selection; kids and games; Passport; simulated storage; mock Marathi speech direction/throttle/cancel; 320×568 and 844×390 reticle visibility; no JS page errors. Screenshots generated from local code with simulated date, storage and orientation. Actual physical sensor and audible speech testing not performed. Live external data not tested.

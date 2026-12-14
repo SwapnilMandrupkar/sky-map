@@ -1,5 +1,5 @@
 // Sheets, search and display settings
-const sheets=['card','findBox','setBox','indBox','tonightBox','discoverBox','layersBox','universeBox','spaceBox'];
+const sheets=['card','findBox','setBox','indBox','tonightBox','discoverBox','layersBox','universeBox','spaceBox','advancedBox','eventsBox','learnBox'];
 const openSheet=id=>{sheets.forEach(s=>$(s).hidden=s!==id||!$(s).hidden);if(typeof syncNavigation==='function')syncNavigation();};
 function findObject(n){$('find').value=n;sel=null;pointRefresh();draw();if(n!=='Sun'&&!on)point(true);if(!locationConfirmed)locate();}
 function search(){
