@@ -136,3 +136,14 @@ Report device model, browser, app version, screenshots, and whether sensor statu
 3. Verify that selected targets can still be found even if not naked-eye visible; live lessons, Point and Find should remain functional.
 4. Discover → object library → Jupiter, Polaris, M42 (deep-sky category). Scroll to Know this object. Open Photographs & source, load image online; verify credit and offline fallback.
 5. Test portrait and landscape; ensure the badge is not in the way. Check saved observations, favorites and preferences.
+
+## v0.12.0 acceptance
+1. Confirm 0.12.0; startup remains Simple, three main tabs. Preserve existing data; export backup before clearing site storage.
+2. Set actual GPS and use Live sky after twilight. Layers → Live camera AR → Start rear camera. Grant permissions; verify feed, stars and arrows move with device orientation. Adjust field preset and align using a known star. Never aim at Sun. Exit camera, leave app and test permission denial; camera tracks should stop.
+3. Discover → Teach Me Sky Reading; search winter hexagon, Rohini, Saptarshi. Check chart, live-ready filter, physical arrow progression and challenge. Some references will not be up together; chart remains available.
+4. Professional astronomy → Deep-sky catalogue. Search M2, M77, M109, M110; use details and Find. Verify deep-sky markers remain opt-in.
+5. Space & time → 3D Solar System → Planetary journey; select Jupiter, animate route, pause, animate moons. This is an educational model, not a spacecraft trajectory or accurate moon ephemeris.
+6. Tonight → Sky events → Satellite passes → ISS. Fetch fresh elements, predict next 48 hours; compare with a trusted local pass predictor; track a visible pass. Enable device notifications and schedule a lead-time alert. Keep app active; test calendar import for closed-app reminders. Notification permission may be unsupported. Never assume optical visibility from geometry alone.
+7. Starlink group passes: import a recent deployment subset of 2–60 OMM JSON records; verify stale records rejected and candidate groups compared to an independent tracker. No automatic full-fleet fetching.
+8. Professional astronomy → Double & variable stars; check angular separation Merak–Dubhe (~5.4°). Image stacking & star trails: import 2–12 equal-size JPEG/PNG, mean for aligned frames, maximum for fixed camera trails. Download output.
+9. Verify Point, Find Me, Settings Apply, My Universe and prior modules. Test actual mobile performance and privacy permissions.

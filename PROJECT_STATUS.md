@@ -99,5 +99,8 @@ Phase 4 delivered: offline event catalogue (1,345 entries, 2025–2035), event c
 - Simple sky shows bright stars, major built-in patterns, selected targets and familiar Indian names. All data remains searchable; the existing guidance and learning workflows are unchanged.
 - Tested with simulated mobile viewport, 4500 synthetic catalogue records, legacy storage, and existing astronomy and learning/browser regression suites. Live CDN data, deployed caching and physical motion sensors remain unverified.
 
-## v0.11.2
+## v0.12.0
 Feature 7 (encyclopedia) expanded for supported catalogue entries; six curated in-app photographs and external references, not exhaustive offline scientific data. Feature 8 (naked-eye simulation) delivers optional heuristic point-source filtering, no automatic sky darkness or measured cloud mask. Clean startup and personal records unchanged. Physical mobile and external image loading pending.
+
+## v0.12.0 – selected advanced enhancements
+Implemented in existing web shell; clean startup and three main tabs retained. 50 sky-reading lessons; 110 Messier entries; opt-in camera AR prototype; educational planet journey and moon orbit model; ISS advance reminders and foreground notification option; manual Starlink group planner; selected professional reference targets, angular separation, local mean/max frame blending. Device acceptance pending. See FEATURE_BACKLOG and MOBILE_TEST for limitations. This is not production completion of the advanced modules.

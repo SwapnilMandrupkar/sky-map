@@ -102,3 +102,13 @@ Pending: authoritative year-specific meteor forecasts and radiant drift; calibra
 - Encyclopedia: expand curated physical measurements, object-specific photographs, validated scientific references and full catalogue.
 - Naked-eye: validate against actual observer reports, measured sky brightness, atmospheric extinction and directional cloud opacity; improved extended-object/planet photometry.
 - Full Marathi/Hindi UI, lessons, encyclopedia and narration remains deferred.
+
+## v0.12.0 follow-up (selected enhancement numbers)
+- 2: experimental camera feed + estimated pinhole projection + motion tracking + permission/lifecycle handling. Real registration, camera intrinsics and physical sensor validation pending.
+- 3: 50 lesson definitions with search and live-ready filter; chart/live/challenge engine reused. Full multilingual curriculum, historical research and per-route actual sky validation pending.
+- 6: 110 Messier IDs bundled, plus two existing NGC/IC targets. Full other catalogues remain pending.
+- 11: educational route animation from Earth to destination, moon orbit lab. Realistic textures, true flight trajectory, accurate moon ephemeris, planetary surface and observer-on-other-world simulations pending.
+- 13: manually imported recent Starlink deployment group (2–60 records); candidate crossing grouping. Automatic launch group discovery and real train prediction/brightness validation pending.
+- ISS: existing individual tracking + configurable advance reminders and opt-in system notification delivery while app is active; ICS for closed-app use. Reliable background alerts, live SGP4 validation pending.
+- Professional: selected double/variable reference list and angular measurement, expanded Messier catalogue; no motor control or full NGC/IC/Gaia catalogues.
+- Astrophotography: local 2–12 frame mean and maximum blends (already aligned images for mean), PNG export. RAW, automatic alignment, calibration, sophisticated noise reduction and large-image processing pending.

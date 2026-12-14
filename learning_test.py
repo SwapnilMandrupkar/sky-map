@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True)
  errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.route('**/*',lambda r:r.abort());pg.set_default_timeout(4000);pg.evaluate("()=>{const store={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=String(v)}})}");pg.set_content(html,wait_until='load')
- pg.evaluate("setLocation(18.63,73.8,'Simulated')");assert pg.evaluate('lDark()');assert pg.evaluate('LEARN.lessons.length')==12
+ pg.evaluate("setLocation(18.63,73.8,'Simulated')");assert pg.evaluate('lDark()');assert pg.evaluate('LEARN.lessons.length')==50
  assert pg.evaluate("LEARN.lessons.every(l=>l.steps.every(s=>[...$('find').options].some(o=>o.value===s[0])))")
  pg.click('#navDiscover');pg.click('#navSkyReading');assert pg.locator('#navDiscover').get_attribute('aria-current')=='page';pg.screenshot(path=str(p/'reading-test.png'))
  pg.get_by_role('button',name=re.compile('Saptarshi to Dhruva')).click();assert 'Step 1 of 4' in pg.locator('#learnContent').inner_text();pg.screenshot(path=str(p/'lesson-test.png'))
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   if n=='Alnitak':pg.screenshot(path=str(p/'starhop-test.png'))
   pg.click('#lessonNext')
  assert pg.evaluate('LEARN.data.completed.sirius.live');assert pg.locator('#learnBox').is_visible();assert pg.evaluate('Universe.data.observations.length')==0
- print('PASS: 12 routes, chart steps and persistence, live left/right/up alignment, no false sighting, challenge/hint, pause/resume and skip.')
+ print('PASS: 50 lesson definitions; original interactive routes, chart steps and persistence, live left/right/up alignment, no false sighting, challenge/hint, pause/resume and skip.')
  pg.click('#navDiscover');pg.click('#navLearning');pg.get_by_role('button',name=re.compile('Guided Sky Journeys')).click();pg.get_by_role('button',name='Build journey').click();assert pg.get_by_role('button',name='Start journey').count()==1;pg.screenshot(path=str(p/'journey-test.png'));pg.get_by_role('button',name='Start journey').click();assert pg.evaluate("learnRun.kind==='tour'&&learnRun.steps.length<=5");pg.click('#navDiscover');assert pg.evaluate('!learnRun&&!!learnPaused');assert pg.locator('#lessonHud').is_hidden();
  pg.click('#navLearning');pg.get_by_role('button',name=re.compile('Little Astronaut')).click();pg.screenshot(path=str(p/'kids-test.png'));pg.get_by_role('button',name=re.compile('Connect the stars')).click();forbidden=0
  for n in ['Alkaid','Mizar','Alioth','Megrez','Dubhe','Merak','Phecda','Megrez']:
