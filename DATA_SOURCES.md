@@ -45,3 +45,8 @@ Photo fit: local image bright-peak detector and pinhole-camera rotation fit to t
 - Ian Ridpath, *The Monthly Sky Guide*, Finding your way: https://www.cambridge.org/core/books/abs/monthly-sky-guide/finding-your-way/073B0BA05F34B5BF948401565EF177D8 — recognizable asterisms and pointer techniques.
 - Existing app star catalogue and Indian reference-name mappings (see Phase 2 sources). Route descriptions are original paraphrases; these modern techniques are not asserted to be historically documented Indian methods. The illustrations are generated from catalogue positions, not external image assets.
 - Browser Web Speech API (SpeechSynthesis); availability varies by installed voices. No new remote model or paid service.
+
+## v0.11.2 additions
+- NASA solar system images: https://science.nasa.gov/gallery/our-solar-system-images/ ; Hubble Messier catalogue: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/ . Object-specific photo credits and publisher URLs are in encyclopedia.js. Images are remote and requested only by explicit user action; no offline image bundle.
+- SIMBAD: https://simbad.cds.unistra.fr/simbad/ ; external reference links, no new measurements fetched. Approximate distance and planetary properties reused from exploration.js.
+- NPS sky quality concepts: https://www.nps.gov/subjects/nightskies/NSQmetrics.html . NakedEye model uses an illustrative Bortle-to-magnitude table, twilight, lunar glare, approximate Kasten-Young relative airmass and local forecast cloud cover. Coefficients are not scientifically calibrated. Unknown Bortle assumes moderate conditions; unknown forecast assumes clear sky. Forecast not used for simulated historical/future dates. Deep sky surface brightness is not modeled.

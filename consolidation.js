@@ -1,6 +1,13 @@
 // Phase 3.5 navigation and presentation. Astronomy engines remain shared.
 const presetConfig={simple:{lines:true,con:true,nak:false,rashi:false,nakPatterns:false,nakSectors:false,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:false},standard:{lines:true,con:true,nak:true,rashi:false,nakPatterns:true,nakSectors:false,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:false},detailed:{lines:true,con:true,nak:true,rashi:true,nakPatterns:true,nakSectors:true,westernNames:false,indNames:true,planets:true,below:false,dim:false,abhijit:true}};
-try{const v=localStorage.getItem('skyPreset');skyPreset=v&&['simple','standard','detailed','custom'].includes(v)?v:localStorage.getItem('show')||localStorage.getItem('allNames')?'custom':'simple';}catch(e){}
+let rememberSkyView=false,lastSkyView=null;
+try{const v=localStorage.getItem('skyPreset');skyPreset=v&&['simple','standard','detailed','custom'].includes(v)?v:localStorage.getItem('show')||localStorage.getItem('allNames')?'custom':'simple';
+ const d=localStorage.getItem('skyDensity');skyDensity=['simple','standard','detailed'].includes(d)?d:skyPreset==='custom'?(allNames?'detailed':'standard'):skyPreset;
+ rememberSkyView=localStorage.getItem('rememberSkyView')==='true';
+ if(localStorage.getItem('show')||localStorage.getItem('skyPreset'))lastSkyView={preset:skyPreset,density:skyDensity,show:{...show},names:allNames};
+}catch(e){}
+if(!rememberSkyView){skyPreset=skyDensity='simple';Object.assign(show,presetConfig.simple,{catalogIds:false});allNames=false;}
+else if(skyPreset!=='custom'){Object.assign(show,presetConfig[skyPreset],{catalogIds:!!show.catalogIds});allNames=skyPreset==='detailed';}
 let settingsReturn=null,cardReturn=null,tonOrigin='tonight',indOrigin='discover';
 const pageIds=['discoverBox','indBox','tonightBox','setBox','universeBox','spaceBox','advancedBox','eventsBox','learnBox'];
 function syncNavigation(){
@@ -10,12 +17,17 @@ function syncNavigation(){
  if(!p)requestAnimationFrame(draw);
 }
 function showPanel(id){for(const s of sheets)$(s).hidden=s!==id;if(id)$(id).scrollTop=0;syncNavigation();}
-function persistLayers(){try{localStorage.setItem('show',JSON.stringify(show));localStorage.setItem('allNames',String(allNames));localStorage.setItem('skyPreset',skyPreset)}catch(e){}}
-function updateLayerUI(){for(const i of document.querySelectorAll('[data-k]'))i.checked=!!show[i.dataset.k];$('names').checked=allNames;for(const i of document.querySelectorAll('[data-quick-layer]'))i.checked=i.dataset.quickLayer==='names'?allNames:!!show[i.dataset.quickLayer];for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===skyPreset));for(const e of document.querySelectorAll('.preset-note'))e.textContent=skyPreset==='custom'?'Custom layers · your preferences':`${skyPreset[0].toUpperCase()+skyPreset.slice(1)} sky`;}
-function usePreset(key){skyPreset=key;Object.assign(show,presetConfig[key]);allNames=key==='detailed';persistLayers();updateLayerUI();draw();}
+function persistLayers(){lastSkyView={preset:skyPreset,density:skyDensity,show:{...show},names:allNames};try{localStorage.setItem('show',JSON.stringify(show));localStorage.setItem('allNames',String(allNames));localStorage.setItem('skyPreset',skyPreset);localStorage.setItem('skyDensity',skyDensity)}catch(e){}}
+function updateLayerUI(){if($('restoreSkyView'))$('restoreSkyView').hidden=!lastSkyView;for(const i of document.querySelectorAll('[data-k]'))i.checked=!!show[i.dataset.k];$('names').checked=allNames;for(const i of document.querySelectorAll('[data-quick-layer]'))i.checked=i.dataset.quickLayer==='names'?allNames:!!show[i.dataset.quickLayer];for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===skyPreset));for(const e of document.querySelectorAll('.preset-note'))e.textContent=skyPreset==='custom'?'Custom layers · your preferences':`${skyPreset[0].toUpperCase()+skyPreset.slice(1)} sky`;}
+function usePreset(key){skyPreset=skyDensity=key;Object.assign(show,presetConfig[key],{catalogIds:false});allNames=key==='detailed';persistLayers();updateLayerUI();draw();}
 for(const id of ['quickPresets','settingsPresets']){const root=$(id);for(const key of Object.keys(presetConfig)){const b=make('button',key[0].toUpperCase()+key.slice(1));b.dataset.preset=key;b.onclick=()=>usePreset(key);root.append(b);}root.after(make('p','','preset-note hint'));}
 for(const [key,name] of [['lines','Constellation lines'],['con','Constellation names'],['names','Star names'],['nak','Nakshatra names'],['nakPatterns','Nakshatra patterns'],['rashi','Rashi sectors'],['nakSectors','Nakshatra sectors']]){const row=make('label',''),input=document.createElement('input');input.type='checkbox';input.dataset.quickLayer=key;input.onchange=()=>{if(key==='names')allNames=input.checked;else show[key]=input.checked;skyPreset='custom';persistLayers();updateLayerUI();draw();};row.append(input,document.createTextNode(name));$('quickLayers').append(row);}
 for(const input of [...document.querySelectorAll('[data-k]'),$('names')]){input.addEventListener('change',()=>{skyPreset='custom';persistLayers();updateLayerUI();draw();});}
+// Explicit choice to reopen the previous view. Default startup never overwrites it.
+$('rememberSkyView').checked=rememberSkyView;
+$('rememberSkyView').onchange=()=>{rememberSkyView=$('rememberSkyView').checked;try{localStorage.setItem('rememberSkyView',String(rememberSkyView))}catch(e){}};
+$('restoreSkyView').onclick=()=>{if(!lastSkyView)return;skyPreset=lastSkyView.preset;skyDensity=lastSkyView.density;Object.assign(show,lastSkyView.show);allNames=lastSkyView.names;persistLayers();updateLayerUI();draw();};
+$('restoreSkyView').hidden=!lastSkyView;
 updateLayerUI();
 $('navLayers').onclick=()=>{showPanel('layersBox');updateLayerUI();};$('closeLayers').onclick=$('applyLayers').onclick=()=>showPanel();
 try{$('zoomButtons').checked=localStorage.getItem('zoomButtons')==='true'}catch(e){}

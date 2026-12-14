@@ -20,7 +20,7 @@ function drawConstellations(line,w,h){
   if(show.lines)LINES.forEach(path=>{const vs=path.map(([ra,dec])=>vec({ra,dec}));vs.slice(1).forEach((v,i)=>skyLine(vs[i],v,line,w,h))});
   x.fillStyle='#b8c6df';
   if(indian()&&show.con){const v=targetVector('Big Dipper'),p=v&&project(v,w,h);if(p&&(show.below||v[2]>=0))lab(conName('Big Dipper'),...p,'#b8c6df', $('find').value==='Big Dipper'?0:5);}
-  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p&&show.con&&(!indian()||show.westernNames)&&(show.below||vec(s)[2]>=0))lab(conName(n),...p,'#b8c6df',$('find').value===n?0:5)});
+  Object.entries(CON).forEach(([n,s])=>{const p=project(vec(s),w,h);if(p&&show.con&&patternLabelAllowed(n)&&(show.below||vec(s)[2]>=0))lab(mapPatternName(n),...p,'#b8c6df',$('find').value===n?0:5)});
 }
 if(typeof fetch!=='undefined'){
   const get=f=>fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.35/data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()});

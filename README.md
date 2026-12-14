@@ -69,3 +69,11 @@ Live sessions require confirmed observer coordinates, Sun below −6°, an above
 Guided tours: 5/15/30/60 minutes, mixed/planet/Indian/Western/star/deep-sky filters, optional balcony and new-object filters, geometrical visibility and current forecast summary, pause/resume in the current session. Voice is opt-in using browser speech synthesis; English narration, English/Hindi/Marathi directional phrases; installed voice availability varies. Kids hub includes planet facts, connect Saptarshi, planet guessing, lunar sequence and a real-sky treasure hunt. No paid services or new top-level navigation.
 
 Deferred: custom/shareable tours, voice recognition, full regional-language narration, meteor-specific tours, broader historical Indian sky-reading curriculum, alternative-route generator, Time Travel integrated lesson playback, learning-progress backup/sync, and more games. Standalone quiz engine, AI assistant, Science Lab and daily missions excluded by user choice. Physical device acceptance and audible speech testing remain necessary.
+
+### v0.11.1 — Clean first view
+Simple starts by default every session. Choose Layers for Standard/Detailed or restore the last saved view. Settings → Sky appearance → Remember last sky view on startup opts back into persistence. The catalogue-ID toggle requires close zoom, a non-Simple detail level, and More star names. My Universe and other data are not reset.
+
+## v0.11.2 — Encyclopedia and naked-eye estimate
+- Discover → Explore by topic → Object library: select any supported object and scroll to Know this object. Six credited inline NASA photos load only on request; other supported entries link to original galleries and SIMBAD. No invented or missing physical measurements.
+- Layers → Realistic naked-eye view → Estimate visible stars. Select a manually estimated Bortle class; recent local forecast is optional. The view is opt-in per session, and a badge returns to the controls. Selected Find and lesson targets remain accessible.
+- English, Indian naming and existing voice guidance remain unchanged. Full interface translation is deferred.

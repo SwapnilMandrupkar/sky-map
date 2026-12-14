@@ -15,7 +15,7 @@ function addCatalogue(features,names={}){
     if(ids.has(hip)||existing.some(s=>Math.hypot((((s.ra-ra+180)%360+360)%360-180)*Math.cos(dec*R),s.dec-dec)<.035||name&&s.n.toLowerCase()===String(name).toLowerCase()))continue;
     const n=name&&!ids.has(name)?name:hip;ids.add(n);ids.add(hip);hipAliases.set(n,hip);
     const bv=Number(f.properties?.bv),c=Number.isFinite(bv)?bv<0?'#c4d8ff':bv>1.25?'#ffd1a2':bv>.65?'#fff1d4':'#f3f5ff':'#fff';
-    out.push({n,ra:(ra+360)%360,dec,m,c,hip,unnamed:!name,extra:true});
+    out.push({n,ra:(ra+360)%360,dec,m,c,hip,unnamed:!name,extra:true,properName:!!String(names[id]?.name||'').trim()});
   }
   S.push(...out);catalogueCount+=out.length;return out;
 }

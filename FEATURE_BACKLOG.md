@@ -97,3 +97,8 @@ Pending: authoritative year-specific meteor forecasts and radiant drift; calibra
 | Games | Connect Saptarshi, guess planets, lunar sequence and treasure hunt | Additional games, richer illustrated learning |
 | TMS | 12 reference-star routes, chart/live/challenge modes, projected path, progress, hints, memory cues | Expanded traditional knowledge research, automatic alternatives, Time Travel lesson integration, backup/sync |
 | 8.5–8.8 | Not selected | Standalone quiz, AI assistant, Science Lab, daily missions |
+
+## v0.11.2 follow-up
+- Encyclopedia: expand curated physical measurements, object-specific photographs, validated scientific references and full catalogue.
+- Naked-eye: validate against actual observer reports, measured sky brightness, atmospheric extinction and directional cloud opacity; improved extended-object/planet photometry.
+- Full Marathi/Hindi UI, lessons, encyclopedia and narration remains deferred.

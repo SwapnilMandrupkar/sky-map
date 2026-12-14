@@ -17,13 +17,13 @@ with sync_playwright() as pw:
  def reloadpage(page):
   saved=page.evaluate('window.savedValues');page.close();return makepage(saved)
  pg=makepage();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));assert pg.evaluate('skyPreset')=='simple';assert not pg.evaluate('show.rashi||show.nakSectors');
- pg.click('#modeIndian');pg.click('#navLayers');pg.locator('#quickPresets [data-preset=standard]').click();pg.click('#applyLayers');pg=reloadpage(pg);assert pg.evaluate("skyPreset==='standard'&&indian()&&show.nakPatterns&&!show.nakSectors")
+ pg.click('#modeIndian');pg.click('#navLayers');pg.locator('#quickPresets [data-preset=standard]').click();pg.click('#applyLayers');pg=reloadpage(pg);assert pg.evaluate("skyPreset==='simple'&&indian()&&!show.nakPatterns&&!show.nakSectors");pg.click('#navLayers');pg.click('#restoreSkyView');assert pg.evaluate("skyPreset==='standard'&&show.nakPatterns");pg.click('#applyLayers');pg.click('#navSet');pg.locator('.setting-group summary').filter(has_text='Sky appearance').click();pg.locator('#rememberSkyView').check();pg.click('#applySettings');pg=reloadpage(pg);assert pg.evaluate("skyPreset==='standard'&&indian()&&show.nakPatterns&&!show.nakSectors")
  pg.click('#navLayers');pg.locator('[data-quick-layer=rashi]').check();pg.click('#applyLayers');pg=reloadpage(pg);assert pg.evaluate("skyPreset==='custom'&&show.rashi")
  pg.click('#navSet');pg.locator('.setting-group summary').filter(has_text='Display').click();pg.locator('#zoomButtons').check();pg.click('#applySettings');assert pg.locator('#in').is_visible();pg=reloadpage(pg);assert pg.locator('#in').is_visible();
  pg.click('#navDiscover');pg.click('#discoverSettings');pg.click('#applySettings');assert pg.locator('#discoverBox').is_visible();
  for w,h in [(320,568),(390,844),(844,390),(1280,720)]:
   pg.set_viewport_size({'width':w,'height':h});pg.click('#navSky');assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth');assert pg.locator('#navFind').is_visible();pg.click('#navDiscover');assert pg.locator('#navIndian').is_visible();pg.click('#navTonight');assert pg.locator('#tonightBox').bounding_box()['height']>h*.72;pg.click('#navSky');pg.click('#navSet');assert pg.locator('#applySettings').is_visible();pg.click('#applySettings');
  assert not errors,errors
- old=makepage({'show':json.dumps({'lines':False,'rashi':True,'nakSectors':True}),'allNames':'true'});assert old.evaluate("skyPreset==='custom'&&!show.lines&&show.rashi&&show.nakSectors&&allNames");
- print('PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; prior v0.6.0 preferences preserved; settings return path; layouts 320px to desktop; no JavaScript page errors.')
+ old=makepage({'show':json.dumps({'lines':False,'rashi':True,'nakSectors':True}),'allNames':'true'});assert old.evaluate("skyPreset==='simple'&&show.lines&&!show.rashi&&!show.nakSectors&&!allNames");old.click('#navLayers');old.click('#restoreSkyView');assert old.evaluate("skyPreset==='custom'&&!show.lines&&show.rashi&&show.nakSectors&&allNames");
+ print('PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; legacy detailed preferences safely restorable; clean startup default and remember opt-in; settings return path; layouts 320px to desktop; no JavaScript page errors.')
  b.close()

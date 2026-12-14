@@ -36,3 +36,12 @@ body:has(#pointStatus[data-status=error]:not([hidden])) .view-controls #exploreM
 #lessonRemember{font-size:11px;color:#acbfd9}#lessonRemember summary{cursor:pointer;color:#d7c49d}#lessonRemember span{display:block;padding-top:5px;line-height:1.35}.learn-log{background:#142034;padding:12px;border-radius:10px}.learn-log button{display:block;width:100%;margin-top:7px}.learn-log summary{cursor:pointer}.learn-diagram [role=button]{touch-action:manipulation}
 @media(max-height:700px) and (orientation:portrait){body.learning-active main{min-height:0}body.learning-active #c{height:calc(100% - 165px)}#lessonHud{bottom:4px;padding:7px 10px;gap:3px}#lessonInstruction{font-size:11px}.learning-active .sky-actions{padding-block:3px}#lessonHud .lesson-buttons button{min-height:33px}#lessonRemember[open]{max-height:48px;overflow:auto}}
 @media(max-height:480px) and (orientation:landscape){body.learning-active #c{width:54%}#lessonHud{width:44%;max-height:calc(100% - 8px);overflow:auto}#lessonRemember[open]{max-height:42px;overflow:auto}}
+
+/* v0.11.2: details on demand */
+.enc-section{margin:18px 0 12px;padding-top:12px;border-top:1px solid var(--border,#314058)}
+.enc-section a{display:block;margin:10px 0;color:#a8d5f1;overflow-wrap:anywhere}
+.enc-photo,.ne-panel{padding:12px;margin:8px 0;border:1px solid #35445b;border-radius:12px}
+.enc-photo img{display:block;width:100%;max-height:270px;object-fit:contain;background:#000;border-radius:10px;margin:10px 0}
+.ne-panel label{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.ne-active{position:absolute;left:12px;top:12px;z-index:3;font-size:11px;padding:6px 10px;min-height:32px;background:#182739;border:1px solid #465b6c;border-radius:20px;color:#b7dfd2}
+.ne-active[hidden]{display:none!important}

@@ -59,3 +59,12 @@ Limitations: local mocked browser storage, fixture forecasts and simulated orien
 Node syntax checks, npm test: PASS (prior smoke, guidance, astronomical reference cases, Panchang, rise/set, weather planner).
 Browser regressions: browser_test.py PASS (Phases 1/2/3/3.5); events_test.py PASS (synthetic satellite integration only); universe_test.py PASS; exploration_test.py PASS; advanced_test.py PASS; persistence_test.py PASS.
 learning_test.py PASS: 12 routes with valid catalogue IDs; chart completion; simulated left/right/up/alignment; four-step Orion → Sirius live route, target transitions; no false sighting; wrong-direction challenge, hint, pause/resume, skip; tour selection; kids and games; Passport; simulated storage; mock Marathi speech direction/throttle/cancel; 320×568 and 844×390 reticle visibility; no JS page errors. Screenshots generated from local code with simulated date, storage and orientation. Actual physical sensor and audible speech testing not performed. Live external data not tested.
+
+=== v0.11.1 Clean startup ===
+PASS: npm test, JavaScript syntax checks, persistence_test.py (new clean-startup and restore behavior), browser_test.py (Phase 1–3.5), learning_test.py (Phase 8), clean_sky_test.py.
+4500 synthetic catalogue stars imported: on the 390x760 fixture, Simple rendered 5 non-cardinal labels / 22 eligible visible markers, Detailed rendered 16 labels / 925 eligible visible markers. Custom based on Simple retained 22 markers. Selected faint catalogue ID remained visible. No duplicate labels or ordinary raw IDs in tested startup. Synthetic fixture not representative of the actual number or positions of real stars.
+The external catalogue, physical phone sensors, live network services and cache updates on GitHub Pages were not tested. Other browser suites were not rerun for this hotfix.
+
+## v0.11.2 results (current run)
+PASS: node --check all JS; npm test; clean_sky_test.py; encyclopedia_eye_test.py; browser_test.py; learning_test.py; advanced_test.py.
+New browser model fixture: dark sky 64 versus city 36 candidate stars in viewport. Photo failure fallback and source links tested; actual remote images not fetched by test browser. Previous suites not rerun in full (events, universe, exploration, persistence). Device testing pending.

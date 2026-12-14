@@ -92,3 +92,12 @@ Phase 4 delivered: offline event catalogue (1,345 entries, 2025–2035), event c
 - 8.9 Teach Me Sky Reading (Indian Sky): 12 lessons, schematic chart walkthrough, real-time guidance, projected star-hopping route, progressive no-arrow challenge, hints, memory cues, local progress shown in Passport delivered. Initial curriculum only; not all proposed lessons or historical research completed.
 - 8.5–8.8 standalone quiz, AI assistant, Science Lab, daily missions deferred by user.
 - Regression and new simulated browser tests pass; actual mobile sensors, speech output, external catalogue/weather/satellite data and real-sky acceptance pending. Web first; Android later. Phase 11 and outstanding refinements remain.
+
+## v0.11.1 — Clean startup hotfix
+- Always starts in Simple sky by default, even with legacy Detailed/Custom preferences. Previous saved layer view remains restorable; opt-in to remember it at startup in Settings → Sky appearance.
+- Custom overlay choices no longer implicitly enable maximum star density. All presets have viewport-dependent label caps, collision padding and duplicate suppression. Raw catalogue identifiers are hidden unless selected or explicitly enabled at close zoom with more star names.
+- Simple sky shows bright stars, major built-in patterns, selected targets and familiar Indian names. All data remains searchable; the existing guidance and learning workflows are unchanged.
+- Tested with simulated mobile viewport, 4500 synthetic catalogue records, legacy storage, and existing astronomy and learning/browser regression suites. Live CDN data, deployed caching and physical motion sensors remain unverified.
+
+## v0.11.2
+Feature 7 (encyclopedia) expanded for supported catalogue entries; six curated in-app photographs and external references, not exhaustive offline scientific data. Feature 8 (naked-eye simulation) delivers optional heuristic point-source filtering, no automatic sky darkness or measured cloud mask. Clean startup and personal records unchanged. Physical mobile and external image loading pending.

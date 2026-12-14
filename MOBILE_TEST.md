@@ -122,3 +122,17 @@ Report device model, browser, app version, screenshots, and whether sensor statu
 6. Voice: enable in Guided journeys & kids → Voice guidance. Test installed English/Hindi/Marathi voices, speed, left/right/up/down, throttling and stop/pause. Full narration English only. Some browsers may not support speech.
 7. Little Astronaut: planet facts, Connect the Stars, Guess the Planet, Moon phase order and real-sky treasure hunt. Adult supervision for children outdoors.
 8. Universe Passport: confirm learning progress separate from observations; reload and verify. My Universe backup does not include the separate learning record yet. Check old Phase 1–7/9/10 workflows.
+
+## v0.11.1 clean startup checks
+1. Update to v0.11.1 without clearing browser storage. Reopen the app. The default view should be Simple with few labels, no HIP identifiers, and no Rashi or Nakshatra sector overlays.
+2. Open Layers → Detailed → Done. Confirm more detail is available. Reload; Simple should return by default. Layers → Restore last saved view restores the prior choice.
+3. Settings → Sky appearance → Remember last sky view on startup → Apply; reload and confirm the selected view persists. Turn this option off to return to clean startup.
+4. Search a faint HIP target; it remains searchable and can still be selected even when not normally displayed. Verify Find Me, Point and Teach Me Sky Reading arrows and routes.
+5. Confirm your My Universe data remains intact. Do not clear browser storage unless backed up.
+
+## v0.11.2 acceptance
+1. Upgrade without clearing browser data; verify version and Simple default.
+2. Layers → Realistic naked-eye view; enable, choose Bortle 2 then 9 at night. The number of visible points should reduce. Switch off and verify normal chart returns.
+3. Verify that selected targets can still be found even if not naked-eye visible; live lessons, Point and Find should remain functional.
+4. Discover → object library → Jupiter, Polaris, M42 (deep-sky category). Scroll to Know this object. Open Photographs & source, load image online; verify credit and offline fallback.
+5. Test portrait and landscape; ensure the badge is not in the way. Check saved observations, favorites and preferences.

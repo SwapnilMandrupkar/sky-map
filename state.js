@@ -6,6 +6,6 @@ const show={lines:true,con:true,nak:false,rashi:false,planets:true,below:false,d
 let labels=[];
 const lab=(t,px,py,col,pr)=>labels.push({t,px,py,col,pr});
 
-let skyPreset="simple";
+let skyPreset="simple", skyDensity="simple";
 
 let simulatedSkyTime=null;
