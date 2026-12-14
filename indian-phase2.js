@@ -9,7 +9,7 @@ const REF_LABELS={};for(const o of NAKSHATRAS)REF_LABELS[o.ref]=o;
 // Remove old reference aliases (some use a different convention); preserve ordinary star names.
 for(const n of Object.keys(IN))if(!['Vega','Polaris','Canopus','Sirius','Capella','Mizar','Alcor'].includes(n))delete IN[n];
 for(const o of NAKSHATRAS)IN[o.ref]=o.name+' '+o.dev;
-Object.assign(show,{indNames:true,nakPatterns:true,nakSectors:false,westernNames:false,abhijit:false});
+Object.assign(show,{indNames:true,nakPatterns:false,nakSectors:false,westernNames:false,abhijit:false});
 let indianLanguage='both';try{indianLanguage=localStorage.getItem('indianLanguage')||'both'}catch(e){}
 function formatIndian(value,western=''){if(!value)return western;const p=value.match(/^(.*?)([\u0900-\u097F].*)$/u),latin=p?p[1].trim():value,dev=p?p[2]:value;return indianLanguage==='latin'?latin:indianLanguage==='dev'?dev:indianLanguage==='dual'?latin+(western&&western!==latin?' / '+western:''):value;}
 function groupName(o){return formatIndian(o.name+' '+o.dev,o.western||o.ref||'')}

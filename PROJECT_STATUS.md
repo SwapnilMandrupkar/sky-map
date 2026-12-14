@@ -1,3 +1,33 @@
+# Stargazer 0.8.0 — Phase 7 core implementation / acceptance candidate
+
+Built on v0.7.0. Three destinations retained; Time Travel clock in Sky, Space & time under Discover. No new backend.
+
+- Time travel: actual sky render time, UTC 1800–2050, fixed/date offsets, forward/reverse animation and pause; Live sky reset. Real-world navigation/logging isolated from simulation. Indian overlays share the selected frame time.
+- Rotatable 3D-projected solar system with all eight planets, sampled orbital ellipses, date animation, scale modes, focus, diameter and orbital period, selected moon lists and schematic portraits/rings.
+- 3D sample of nearby stars and Saptarshi; cosmic light delay and cosmic scale chart; two-world-location/date sky comparison.
+- Deferred: detailed moon orbits and surfaces, fly-through, non-Earth observer sky, full Milky Way/galaxy/exoplanet 3D, eclipse reconstruction, stellar proper motion, deep historical accuracy and shareable sky views.
+- Existing numerical, browser, persistence and personal-data tests passed; Phase 7 browser workflow passed. Tests use local code, not deployed network data or actual phone sensors. Mobile acceptance remains pending.
+
+# Stargazer 0.7.0 — Phase 9 / web acceptance candidate
+
+Built from v0.6.1, before Phase 7 at the user's request. The three-tab Sky / Tonight / Discover structure and existing Settings Apply, Point and Find flows are retained.
+
+- My Universe: local favorites, searchable/filterable journal with edit/delete, timestamps, optional coordinates, place, notes, compressed photo, saved locations and reports. Context actions on star, planet, constellation and Indian group details. Stable IDs distinguish Nakshatra groups, Rashi sectors and Western constellations; repeated logs of the same ID do not inflate collection counts.
+- Passport: collection totals (7 planets, 88 constellations, 27 Nakshatras, Moon), star/pattern counts, seven badges, unique-object goal, recommendations of unobserved targets from Tonight. Collection availability depends on loaded catalogue; actual observations are self-reported.
+- Reminders: scheduled and geometric dark-sky visibility reminders while the page is active; quiet hours; completion/removal; ICS export for scheduled entries. No background or push alerts. Phase 4 event/satellite-specific alerts, native Android, and live weather-dependent notifications remain pending.
+- Data: versioned localStorage with bounded validated JSON, local photo compression, explicit replace confirmation on restore, export and deletion. No new external APIs. Not encrypted; no cross-device sync; browser data clearing deletes local records. Export before clearing data. Original photos should be backed up separately.
+- Tests: inherited Node astronomy suite, Chromium Phase 1–3.5 regression tests, preference fixture and new personal data workflow tests pass. Physical sensors, actual browser-origin persistence, service worker migration, live forecast/CDN and mobile acceptance pending. Browser tests use inlined code and storage fixtures; do not imply deployed validation.
+- Future Phase 9 refinements: custom observation lists, richer goals, shareable achievement cards/certificates, Messier/meteor/satellite collections once catalogues arrive, event/weather alerts and native notifications. Phase 7 next.
+
+# Stargazer 0.6.1 — Phase 3.5 UI consolidation / acceptance candidate
+
+- Three main destinations: Sky, Tonight, Discover. Search, Point/Explore and quick Layers remain on the sky map; Settings is accessed via a top-right icon. Full-page Indian astronomy, weather and object information replace stacked sheets. Search and quick Layers still use short bottom sheets. No astronomy features intentionally removed.
+- Sky presets Simple, Standard, Detailed plus Custom after independent changes. New installations default to Simple; earlier saved layer preferences are kept as Custom. Presets vary magnitude cutoff, label budget and overlay selection. Selected objects are kept in view when geometrically visible. Optional zoom controls, gesture zoom, compact Find guidance, and synchronized quick/full settings.
+- Tonight overview shows one conditions summary, up to three recommendations, direct Find now, View all, live/next-hour planner, separate weather and seven-night views. Forecast requests retain consent text and no-data behavior. Discover groups the Indian library, calendar, object library filters and facts.
+- Settings groups and sticky Apply preserve the originating page and existing sky mode. No staged settings or cancel semantics. Existing storage keys reused. New service worker cache version includes consolidation.js.
+- Test results: npm test passes inherited astronomy and planning suite; Chromium UI tests pass Phase 1–3 workflows and new layout, presets, grouped Settings and separate pages. Storage fixture verifies saving/restoring preferences and compatibility with previous stored settings. Actual browser-origin persistence and cache migration remain pending; sandbox blocked page navigation. No live sensor, CDN or forecast tests; physical phone acceptance required. Basic catalogue screenshots are sparse because external catalogues were blocked.
+- No new Phase 4 features; Android remains deferred.
+
 # Stargazer 0.4.0 — Phase 2 web acceptance candidate
 
 Built on v0.2.1; web first, no Android work or paid services. Retains A+C+E UI, Settings Apply, Explore, Point, Find, bilingual search and existing astronomy engine.

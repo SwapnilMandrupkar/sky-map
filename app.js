@@ -8,7 +8,7 @@ c.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;
   const k=fov/Math.min(c.clientWidth,c.clientHeight);az=(az-dx*k+360)%360;alt=Math.min(89,Math.max(-20,alt+dy*k));draw()};
 c.onpointerup=e=>{P.delete(e.pointerId);gap=0;if(moved>8)return;
   const r=c.getBoundingClientRect(),dist=o=>o.p?Math.hypot(o.p[0]-e.clientX+r.left,o.p[1]-e.clientY+r.top):1e9;
-  const candidates=pts.filter(o=>o.p&&(show.below||o.v[2]>=0)&&(show.planets||!o.s.p));const best=candidates.reduce((a,b)=>!a||dist(b)<dist(a)?b:a,null);if(best&&dist(best)<28){sel=best.s;draw();story(sel)}};
+  const candidates=pts.filter(o=>o.p&&starAllowed(o.s,$('find').value||(sel&&sel.n))&&(show.below||o.v[2]>=0)&&(show.planets||!o.s.p));const best=candidates.reduce((a,b)=>!a||dist(b)<dist(a)?b:a,null);if(best&&dist(best)<28){sel=best.s;draw();story(sel)}};
 c.onpointercancel=e=>P.delete(e.pointerId);
 c.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)};
 $('in').onclick=()=>zoom(.8);$('out').onclick=()=>zoom(1.25);

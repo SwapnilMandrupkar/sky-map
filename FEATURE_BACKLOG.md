@@ -41,3 +41,34 @@
 - Delivered: TON-01–11 (top 10, current/next hour, sampled times/directions/elevation, naked-eye filter, difficulty, heuristic conditions, on-demand briefing); TON-13–15 via type filter; TON-17 live Find; TON-18 sampled opportunity count (not continuous duration).
 - Delivered: WTH-02–03, WTH-06–10, WTH-15, WTH-17 (hourly and seven-night forecast, humidity/dew point, moonlight, twilight, comparison, best sampled window). Weather source mocked in tests. WTH-11–14,16,18–20 remain future (light pollution map, verified dark-sky destinations, terrain, alerts, Milky Way photography). Bortle value manual; seeing/transparency data not available.
 - Delivered: ENC-01–03, ENC-05 for solar system only, ENC-09,12–15,19–22 (sampled observation time and nearby bright stars), ENC-25,27. Distance for planets (and Sun/Moon only if AE returns a value), other rich catalogue metadata/images not yet added. Phase 4 event and satellite integration remains pending.
+
+
+## Phase 3.5 — v0.6.1
+- UI-35-NAV: three-destination navigation and dedicated content pages — implemented.
+- UI-35-SKY: simplified map controls, presets, label caps and optional zoom — implemented; phone testing pending.
+- UI-35-IND: Discover hub, Indian landing and separate topics — implemented.
+- UI-35-TON: compact conditions and top-three overview, full planner, separate forecast pages — implemented.
+- UI-35-SET: categorized settings, synced quick layers, pinned Apply and return path — implemented.
+- UI-35-REG: inherited astronomy tests and simulated browser tests passed. Storage fixture passed; live persistence, service worker, full catalogue and physical devices pending.
+
+## Phase 9 — v0.7.0
+- MYU-01–14,16: favorites, explicit observation logging and diary, timestamps, optional coordinates, notes, photo thumbnails, history, unique-object goal, statistics, monthly/yearly reports, JSON export, journal search and saved locations. MYU-15 custom observation lists pending.
+- PAS-01–04,08–09,13: personal collection and progress, 7 achievement badges, observed-object deduplication, suggested unobserved targets. PAS-05–07 await relevant catalogues/events. PAS-10–12 richer levels, challenges and shareable certificates pending.
+- NOT-10,13–16: foreground one-shot favorite/object visibility and scheduled reminders, quiet hours, enable toggle, .ics export. Event-specific, weather, satellite and background alerts deferred. No push notification infrastructure.
+- SEC-05,09,10,11: local storage, clear/export/import, photo stays local. Actual deployed persistence and cache behavior pending.
+
+## Phase 7 — delivered core / pending acceptance
+| Feature | Status |
+|---|---|
+| Time travel, UTC date/time, forward, reverse, pause, live reset | Implemented |
+| Simulated sky coordinates and Indian overlays | Implemented |
+| Historical/future positions | Approximate 1800–2050, independent historical validation pending |
+| Date/location comparison | Implemented |
+| 3D solar system, orbit lines, scale modes, rotation, zoom, focus | Implemented |
+| Planet data and schematic portraits, selected moon lists | Implemented |
+| Nearby stars and Saptarshi 3D | Selected sample implemented |
+| Cosmic Time Machine and distance scale | Implemented for selected objects |
+| Detailed planetary/moon surfaces, orbiting moons, planetary fly-through, non-Earth sky | Pending |
+| Full Milky Way, galaxies, exoplanets, nebula/black-hole explorer | Pending |
+| Eclipse reconstruction, proper motion, precession visualization, spaceflight | Pending |
+| Mobile acceptance | Pending |

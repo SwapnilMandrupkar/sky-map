@@ -1,5 +1,6 @@
+v0.8.0 — executed test outputs
 
-> stargazer@0.6.0 test
+> stargazer@0.8.0 test
 > node test.js
 
 Smoke test passed
@@ -11,4 +12,10 @@ Approximate rise/set vs Swiss Ephemeris: 12 cases, max difference 0.58 minutes
 Phase 3 planning, offline Sun/Moon, forecast parsing, score, filtering and twilight tests passed
 PASS: Phase 2 library, Nakshatra & Rashi Find, language, sector overlay, Moon simulation, Panchang, comparison.
 PASS: Tonight planning, filters, object details, bilingual library Find, mocked weather, comparison, location invalidation, offline failure and responsive layout.
+PASS: Phase 3.5 three destinations, layer presets and synced preferences, grouped settings, dedicated Indian pages, separate seven-night forecast.
 PASS: standalone Point, actual dispatched simulated orientation events, map movement, stop/restart, bilingual Find, overshoot, alignment, permission denial, responsive layouts, no page errors.
+PASS: journal create/edit/delete, duplicate sighting counts, passport, goal, favorites, location, reminder/quiet settings, calendar generation, backup validation/restore, simulated storage reload, photo compression, layouts and three-tab navigation; no page errors.
+PASS: fresh Simple defaults; simulated storage persistence of preset, culture, custom layers and zoom buttons; prior v0.6.0 preferences preserved; settings return path; layouts 320px to desktop; no JavaScript page errors.
+PASS: Phase 7 orbit geometry, star distance, light delay, date bounds, time simulation, forward/pause/reverse/live, live-mode separation, solar controls and moon list, 3D Saptarshi, cosmic time, two-location sky comparison, scale and responsive layout. No browser page errors.
+All JavaScript files passed node --check.
+Browser tests use local inlined code and simulated data; no live external services or physical sensor verification.

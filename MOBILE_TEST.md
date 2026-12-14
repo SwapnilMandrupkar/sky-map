@@ -1,3 +1,44 @@
+# v0.8.0 — Phase 7 mobile acceptance
+
+1. Deploy, confirm version 0.8.0; backup My Universe before clearing site storage.
+2. Sky → clock icon → set UTC date → View this sky; verify map changes. Switch sky culture/layers while simulated.
+3. Edit → Play forward / Rewind; pause and check date. Return to Live sky; Point and Find work again.
+4. Verify switching to Tonight/Discover restores real time. Ensure personal logs/reminders are unaffected.
+5. Discover → Space & time → 3D Solar System; rotate, zoom, linear/compressed, change date, animate/pause, focus Saturn, scroll to portrait/moons.
+6. 3D star explorer → Big Dipper; rotate and change selected star.
+7. Cosmic Time Machine → Moon (~1.3 s) and Sirius (~8.6 yr).
+8. Sky Across the World → choose two cities or manual coordinates; same or different UTC dates. Verify saved observer location is unchanged.
+9. Cosmic scale and navigation: check no new dock button; back returns to Space & time.
+10. Verify earlier Point Mode, Find, Indian astronomy, Tonight, settings Apply and My Universe data.
+
+Physical mobile sensors, real browser persistence and network CDN/forecast/service-worker behavior remain unverified.
+
+# v0.7.0 Phase 9 mobile acceptance checklist
+
+- Verify 0.7.0 in the header and Sky / Tonight / Discover remain the only bottom navigation tabs.
+- Discover > My Universe; log Jupiter using either name; add notes, date, optional place/coordinates and photo. Edit, search, filter and delete a test entry.
+- Log the same object twice; Passport unique count must increase only once. Check Moon/planet/Nakshatra collections and first-light badge; change goal.
+- Open an object detail from Sky or Discover; toggle Favorite and verify it appears in My Universe. Switch Indian/Western names and check favorite remains the same target. Try Find now.
+- Save a known location and apply it; verify observer coordinates. Restore your actual location afterward.
+- Schedule a reminder a few minutes ahead; disable quiet hours for this test (equal start/end). Keep the app visible. Verify alert, dismiss and export .ics. Test visibility alert using a known above-horizon object during darkness. No background alerts expected.
+- Reports: switch month/year/all. Export JSON; restore a copy with explicit replacement confirmation; reject an invalid backup. Reopen browser and confirm personal records remain.
+- Test actual Point and Find with phone; verify Settings Apply, Sky presets, Tonight forecast, Indian Astronomy and Panchang.
+- Export backup before clearing site storage or uninstalling PWA. Data is not synchronized to other devices.
+
+Earlier regression checklist follows.
+
+# v0.6.1 — Phase 3.5 mobile acceptance checklist
+
+Use a full HTTPS mobile browser. Confirm version 0.6.1 before testing. Old checklist entries below describe earlier layouts; follow these updated navigation paths instead.
+
+- Main dock has exactly Sky, Tonight, Discover. Find me, Point and Layers are on Sky. Toggle Indian/Western and verify the same map positions.
+- Layers > Simple > Done: fewer stars/labels and no Rashi or Nakshatra sectors by default. Standard and Detailed progressively show more. Individually change a layer to enter Custom. Reopen Settings > Sky appearance and check matching values. Close and reopen the app to verify persistence. Existing installations keep earlier preferences until selecting a preset.
+- Verify pinch zoom; Settings > Display > Show zoom buttons enables +/−. Point follows movement without a search; Explore stops tracking. Find Jupiter/Guru and follow arrows. Stop Find retains Point; test permission denial and Explore fallback.
+- Tonight shows at most three recommendations. View all exposes the planner, filters, Now and Next hour. Tap a recommendation for details or Find now. Load forecast only after setting location. Weather details contains hourly forecast, twilight, manual Bortle and comparison. Next 7 nights opens its own view. Offline failure must not disable astronomical recommendations.
+- Discover > Indian astronomy > Nakshatras / Rashis / Traditional patterns / Moon tracker / Panchang / Learn. Each has a separate screen. Check back navigation, search, Find, Moon animation and Panchang comparison. Verify Planet / Stars / Constellations shortcuts and facts.
+- Settings categories collapse by default. Expand Location, Sky appearance, Language, Motion sensors, Display, Weather and Data as needed. Apply closes and keeps changes. Open Settings from Discover and verify return to Discover. Confirm Apply is visible at small portrait and landscape sizes.
+- Recheck actual mobile GPS, compass calibration, external catalogue status and cache update. No direct Sun observation. Note any visual issues with screenshots and the device/browser model.
+
 # Additional v0.2.1 checks
 
 - Open Settings; change a layer toggle; scroll to the bottom of the settings content. Apply should remain visible. Tap Apply: panel closes and the layer change remains active. Reopen and verify the value. Repeat in Point or Find Mode. Check portrait and landscape.

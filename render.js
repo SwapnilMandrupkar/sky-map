@@ -6,6 +6,7 @@ function skyLine(a,b,line,w,h){
   if(!show.below){if(a[2]<0&&b[2]<0)return;if(a[2]<0||b[2]<0){const t=a[2]/(a[2]-b[2]),v=a.map((q,i)=>q+(b[i]-q)*t),len=Math.hypot(...v);if(len<1e-8)return;const edge=v.map(q=>q/len);if(a[2]<0)a=edge;else b=edge;}}
   line(project(a,w,h),project(b,w,h));
 }
+function starAllowed(s,target){return s.n===target||s.p||skyPreset==="custom"||s.m<=(skyPreset==="simple"?(fov<40?4.6:3.2):skyPreset==="standard"?5.2:6.1);}
 function draw(){
   const w=c.clientWidth,h=c.clientHeight,q=devicePixelRatio||1;if(!w||!h)return;
   if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q);}x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);x.font='11px system-ui';x.textAlign='center';
@@ -15,7 +16,7 @@ function draw(){
   x.fillStyle='#8fc98f';
   ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const p=project([Math.sin(i*45*R),Math.cos(i*45*R),0],w,h);if(p)x.fillText(t,p[0],p[1]+16)});
   labels=[];
-  prepareSky();
+  prepareSky(simulatedSkyTime===null?new Date():new Date(simulatedSkyTime));
   pts=S.map(s=>{const v=vec(s);return{s,v,p:project(v,w,h)}});
   const by=Object.fromEntries(pts.map(o=>[o.s.n,o]));
   x.strokeStyle='#395375';
@@ -29,6 +30,7 @@ function draw(){
 
   drawIndianLayers(by,line,w,h,t);
   pts.forEach(o=>{const s=o.s,me=s.n===t;
+    if(!starAllowed(s,t))return;
     if(!o.p||(!show.below&&o.v[2]<0)||o.p[0]<-12||o.p[0]>w+12||o.p[1]<-12||o.p[1]>h+12||!me&&(s.p&&!show.planets||o.v[2]<0&&!show.below))return;
     x.globalAlpha=me?1:(o.v[2]<0?.25:1)*(show.dim&&t?.3:1);x.fillStyle=s.p?s.c||'#ffb86b':s.c||'#fff';
     const r=s.p?Math.min(6,Math.max(2.3,3.4-s.m*.45)):Math.min(3.3,Math.max(.85,2.5-s.m*.45));x.beginPath();x.arc(...o.p,r,0,7);x.fill();
@@ -42,6 +44,8 @@ function draw(){
   const panelHeight=$('find').value?(guideBox.hidden?105:(guideBox.offsetHeight||105)+14):0;
   const toolRect=tools?.getBoundingClientRect?.(),canvasRect=c.getBoundingClientRect?.(),viewRect=document.querySelector?.('.view-controls')?.getBoundingClientRect?.(),pointRect=!$('pointStatus').hidden?$('pointStatus').getBoundingClientRect?.():null;
   labels.sort((a,b)=>a.pr-b.pr).forEach(l=>{
+    const cap=skyPreset==="simple"?Math.max(7,Math.floor(w*h/23000)):skyPreset==="standard"?Math.max(14,Math.floor(w*h/13000)):Infinity;
+    if(l.pr>0&&used.length>=cap)return;
     if(l.px<0||l.px>w||l.py<14||l.py>h-3||l.py>h-panelHeight-3)return;
     const half=(x.measureText(l.t)?.width||0)/2+3,px=Math.min(w-half,Math.max(half,l.px));if(half*2>w)return;
     if(canvasRect&&[toolRect,viewRect,pointRect].some(r=>r&&px+half>r.left-canvasRect.left&&px-half<r.right-canvasRect.left&&l.py>r.top-canvasRect.top&&l.py-13<r.bottom-canvasRect.top))return;
